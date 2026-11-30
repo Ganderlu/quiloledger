@@ -113,7 +113,7 @@ export function MobileMenu({ onImage = false }: { onImage?: boolean }) {
                         </svg>
                       </span>
                       <span className="text-base font-semibold tracking-tight text-blue-700 dark:text-white">
-                        QuiloxLedger
+                        QuiloxWallet
                       </span>
                     </Link>
 

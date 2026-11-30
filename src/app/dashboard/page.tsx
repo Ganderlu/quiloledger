@@ -7,7 +7,8 @@ import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { CoinLogo } from "../_components/CoinLogo";
 import {
-  DesktopWalletNav,
+  desktopNavLinks,
+  DesktopWalletSidebar,
   MobileWalletNav,
 } from "../_components/WalletNavigation";
 import { MobileSettingsSheet } from "../_components/SettingsPanel";
@@ -165,6 +166,12 @@ function Icon({
           <path d="m9 6 6 6-6 6" />
         </svg>
       );
+    case "menu":
+      return (
+        <svg {...props}>
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -184,7 +191,6 @@ export default function DashboardPage() {
   const [notice, setNotice] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<WalletNotification[]>([]);
-  const [accountOpen, setAccountOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [walletConnectOpen, setWalletConnectOpen] = useState(false);
@@ -403,14 +409,6 @@ export default function DashboardPage() {
     };
   }, [currency, marketRefresh, search]);
 
-  function openSettings() {
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      setSettingsOpen(true);
-      return;
-    }
-    router.push("/settings");
-  }
-
   function toggleBalanceVisibility() {
     const shouldHide = balanceVisible;
     setBalanceVisible(!balanceVisible);
@@ -436,89 +434,226 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
-      <header className="sticky top-0 z-30 border-b border-[#eceef1] bg-white/95 backdrop-blur dark:border-[#293238] dark:bg-[#171e23]/95">
-        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-10">
-          {/* Avatar */}
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              aria-label="Profile"
-              onClick={() => setAccountOpen((open) => !open)}
-              className="relative transition active:scale-95"
+    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
+      <header className="sticky top-0 z-30 border-b border-[#eceef1] bg-white/95 backdrop-blur dark:border-[#1a1a1a] dark:bg-[#0a0a0a]/95">
+        {/* Mobile brand strip */}
+        <div className="flex items-center gap-3 px-4 pt-3 pb-2 md:hidden">
+          <Link
+            href="/dashboard"
+            aria-label="QuiloxWallet home"
+            className="flex shrink-0 items-center gap-3"
+          >
+            <span
+              aria-hidden="true"
+              className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white shadow-[0_4px_14px_rgba(34,211,238,0.35)]"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#e8f4ed] to-[#d6ecdd] text-sm font-bold text-[#239451] ring-1 ring-[#27c84a]/30 sm:h-10 sm:w-10">
-                {(user?.displayName || user?.email || "Q")
-                  .slice(0, 1)
-                  .toUpperCase()}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+              >
+                <path
+                  d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-[17px] font-extrabold tracking-tight text-cyan-500">
+                QuiloxWallet App
               </span>
-              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#27c84a] dark:border-[#171e23]" />
-            </button>
-            {accountOpen ? (
-              <div className="absolute left-0 top-12 z-50 w-64 rounded-2xl border border-[#e8eaee] bg-white p-4 shadow-xl dark:border-[#293238] dark:bg-[#171e23]">
-                <p className="truncate text-sm font-semibold text-[#25282d] dark:text-white">
-                  {user?.displayName || "Your account"}
-                </p>
-                <p className="mt-1 truncate text-xs text-[#737a83] dark:text-[#aeb6bd]">
-                  {user?.email}
-                </p>
-                <div className="mt-4 space-y-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      router.push("/profile");
-                    }}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[#4b5158] transition hover:bg-[#f7f8fa] dark:text-[#d6dbe0] dark:hover:bg-white/5"
-                  >
-                    <span>Profile</span>
-                    <Icon name="chevron-right" className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      openSettings();
-                    }}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[#4b5158] transition hover:bg-[#f7f8fa] dark:text-[#d6dbe0] dark:hover:bg-white/5"
-                  >
-                    <span>Settings</span>
-                    <Icon name="chevron-right" className="h-4 w-4" />
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="mt-3 h-9 w-full rounded-lg border border-[#e8eaee] text-xs font-semibold text-[#4b5158] transition hover:bg-[#f7f8fa] dark:border-[#293238] dark:text-[#d6dbe0] dark:hover:bg-white/5"
-                >
-                  Sign out
-                </button>
-              </div>
-            ) : null}
-          </div>
+              <span className="text-[12px] font-medium text-[#8a8f98]">
+                Trade smarter
+              </span>
+            </span>
+          </Link>
+        </div>
+
+        {/* Mobile header: compact toolbar (avatar + search + bell) */}
+        <div className="flex h-[60px] items-center gap-2 px-3 sm:gap-3 sm:px-6 md:hidden lg:px-10">
+          {/* Avatar */}
+          <Link
+            href="/profile"
+            aria-label="Profile"
+            className="relative shrink-0 transition active:scale-95"
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#e8f4ed] to-[#d6ecdd] text-sm font-bold text-[#239451] ring-1 ring-[#27c84a]/30">
+              {(user?.displayName || user?.email || "Q")
+                .slice(0, 1)
+                .toUpperCase()}
+            </span>
+            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#27c84a] dark:border-black" />
+          </Link>
 
           {/* Search pill */}
           <button
             type="button"
             aria-label="Search assets and markets"
             onClick={() => router.push("/coins")}
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#0c2932] px-3.5 py-2.5 text-left transition hover:bg-[#123a45] active:scale-[0.99] dark:bg-[#232b31] dark:hover:bg-[#2a343b] sm:px-4"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#eef1f4] px-3.5 py-2.5 text-left transition hover:bg-[#e4e8ec] active:scale-[0.99] sm:px-4 dark:bg-[#0c2932] dark:hover:bg-[#123a45]"
           >
             <Icon
               name="search"
-              className="h-[18px] w-[18px] shrink-0 text-white/70"
+              className="h-[18px] w-[18px] shrink-0 text-[#8a929a] dark:text-white/70"
             />
             <Icon
               name="flame"
               className="h-[18px] w-[18px] shrink-0 text-[#ff8a3d]"
             />
-            <span className="truncate text-sm font-medium text-white/60">
+            <span className="truncate text-sm font-medium text-[#6b7680] dark:text-white/60">
               Search assets, markets…
             </span>
           </button>
 
+          {/* Bell */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              aria-label={
+                unreadCount > 0
+                  ? `Notifications, ${unreadCount} unread`
+                  : "Notifications"
+              }
+              aria-expanded={notificationsOpen}
+              onClick={() => setNotificationsOpen((open) => !open)}
+              className="relative grid h-9 w-9 place-items-center rounded-full text-[#555c64] transition hover:bg-[#f3f5f7] active:scale-95 dark:text-[#aeb6bd] dark:hover:bg-white/5 sm:h-10 sm:w-10"
+            >
+              <Icon name="bell" className="h-[19px] w-[19px]" />
+              {unreadCount > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#e74c3c] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-black">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              ) : null}
+            </button>
+            {notificationsOpen ? (
+              <div className="absolute right-0 top-12 z-50 w-[340px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-[#e8eaee] bg-white shadow-2xl dark:border-[#1a1a1a] dark:bg-black">
+                <div className="flex items-center justify-between border-b border-[#f0f1f3] px-4 py-3 dark:border-[#1a1a1a]">
+                  <p className="text-sm font-bold text-[#25282d] dark:text-white">
+                    Notifications
+                  </p>
+                  {unreadCount > 0 ? (
+                    <button
+                      type="button"
+                      onClick={markAllRead}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-500 transition hover:underline"
+                    >
+                      <Icon name="check" className="h-3.5 w-3.5" />
+                      Mark all read
+                    </button>
+                  ) : null}
+                </div>
+                <div className="max-h-[360px] overflow-y-auto">
+                  {notifications.length === 0 ? (
+                    <div className="px-4 py-10 text-center">
+                      <p className="text-sm font-semibold text-[#555c64] dark:text-[#d6dbe0]">
+                        You&apos;re all caught up
+                      </p>
+                      <p className="mt-1 text-xs text-[#9298a0] dark:text-[#7a828a]">
+                        New notifications will appear here.
+                      </p>
+                    </div>
+                  ) : (
+                    notifications.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => markNotificationRead(item.id)}
+                        className={`flex w-full gap-3 px-4 py-3 text-left transition hover:bg-[#f7f8fa] dark:hover:bg-white/5 ${
+                          !item.read ? "bg-[#f5faff] dark:bg-[#0c1a24]" : ""
+                        }`}
+                      >
+                        <span
+                          className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                            item.read ? "bg-transparent" : toneDot(item.tone)
+                          }`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <p className="truncate text-[13px] font-semibold text-[#25282d] dark:text-white">
+                              {item.title}
+                            </p>
+                            <span className="shrink-0 text-[10px] text-[#9298a0] dark:text-[#7a828a]">
+                              {item.time}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs leading-4 text-[#6b7280] dark:text-[#aeb6bd]">
+                            {item.message}
+                          </p>
+                        </div>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Desktop header: Bitget-style brand + nav + actions */}
+        <div className="hidden h-[64px] items-center gap-6 px-6 md:flex lg:px-10">
+          {/* Brand */}
+          <Link
+            href="/dashboard"
+            className="flex shrink-0 items-center gap-2.5"
+            aria-label="QuiloxWallet home"
+          >
+            <span
+              aria-hidden="true"
+              className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+              >
+                <path
+                  d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span className="text-[22px] font-extrabold tracking-tight text-cyan-500">
+              QuiloxWallet
+            </span>
+          </Link>
+
+          {/* Nav links */}
+          <nav
+            aria-label="Wallet pages"
+            className="flex flex-1 items-center gap-1 overflow-x-auto lg:hidden"
+          >
+            {desktopNavLinks.map((item) => {
+              const selected = item.label === "Buy crypto";
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={selected ? "page" : undefined}
+                  className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-[14px] font-semibold transition ${
+                    selected
+                      ? "text-cyan-600 dark:text-cyan-400"
+                      : "text-[#4b5158] hover:text-[#20252b] dark:text-[#d2dbe0] dark:hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
           {/* Right actions */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Search assets and markets"
+              onClick={() => router.push("/coins")}
+              className="grid h-9 w-9 place-items-center rounded-full text-[#5b6470] transition hover:bg-[#f3f5f7] hover:text-[#20252b] active:scale-95 dark:text-[#8a8f98] dark:hover:bg-white/5 dark:hover:text-white"
+            >
+              <Icon name="search" />
+            </button>
+
             <div className="relative">
               <button
                 type="button"
@@ -529,18 +664,18 @@ export default function DashboardPage() {
                 }
                 aria-expanded={notificationsOpen}
                 onClick={() => setNotificationsOpen((open) => !open)}
-                className="relative grid h-9 w-9 place-items-center rounded-full text-[#555c64] transition hover:bg-[#f3f5f7] active:scale-95 dark:text-[#aeb6bd] dark:hover:bg-white/5 sm:h-10 sm:w-10"
+                className="relative grid h-9 w-9 place-items-center rounded-full text-[#5b6470] transition hover:bg-[#f3f5f7] hover:text-[#20252b] active:scale-95 dark:text-[#8a8f98] dark:hover:bg-white/5 dark:hover:text-white"
               >
-                <Icon name="bell" className="h-[19px] w-[19px]" />
+                <Icon name="bell" />
                 {unreadCount > 0 ? (
-                  <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#e74c3c] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-[#171e23]">
+                  <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#e74c3c] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-[#0a0a0a]">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 ) : null}
               </button>
               {notificationsOpen ? (
-                <div className="absolute right-0 top-12 z-50 w-[340px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-[#e8eaee] bg-white shadow-2xl dark:border-[#293238] dark:bg-[#171e23]">
-                  <div className="flex items-center justify-between border-b border-[#f0f1f3] px-4 py-3 dark:border-[#293238]">
+                <div className="absolute right-0 top-12 z-50 w-[340px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-[#e8eaee] bg-white shadow-2xl dark:border-[#1a1a1a] dark:bg-black">
+                  <div className="flex items-center justify-between border-b border-[#f0f1f3] px-4 py-3 dark:border-[#1a1a1a]">
                     <p className="text-sm font-bold text-[#25282d] dark:text-white">
                       Notifications
                     </p>
@@ -548,7 +683,7 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         onClick={markAllRead}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#075b9d] transition hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-500 transition hover:underline"
                       >
                         <Icon name="check" className="h-3.5 w-3.5" />
                         Mark all read
@@ -559,7 +694,7 @@ export default function DashboardPage() {
                     {notifications.length === 0 ? (
                       <div className="px-4 py-10 text-center">
                         <p className="text-sm font-semibold text-[#555c64] dark:text-[#d6dbe0]">
-                          You’re all caught up
+                          You&apos;re all caught up
                         </p>
                         <p className="mt-1 text-xs text-[#9298a0] dark:text-[#7a828a]">
                           New notifications will appear here.
@@ -600,15 +735,20 @@ export default function DashboardPage() {
                 </div>
               ) : null}
             </div>
-          </div>
-        </div>
 
-        {/* Desktop sub-navigation */}
-        <div className="hidden border-t border-[#f0f1f3] bg-[#fafbfc] md:block dark:border-[#293238] dark:bg-[#141b20]">
-          <div className="mx-auto flex max-w-[1440px] items-center px-4 sm:px-6 lg:px-10">
-            <DesktopWalletNav active="Home" />
+            <Link
+              href="/profile"
+              aria-label="Your profile"
+              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-700/20 text-sm font-bold text-cyan-700 ring-1 ring-cyan-500/30 transition active:scale-95 hover:ring-cyan-400/50 dark:text-cyan-300"
+            >
+              {(user?.displayName || user?.email || "Q")
+                .slice(0, 1)
+                .toUpperCase()}
+              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#27c84a] dark:border-[#0a0a0a]" />
+            </Link>
           </div>
         </div>
+        <DesktopWalletSidebar active="Buy crypto" />
       </header>
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-3 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10">
@@ -679,7 +819,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setWalletConnectOpen(true)}
-                className="group min-h-[130px] rounded-[10px] bg-[#f0f0f0] px-3.5 py-3 text-left transition hover:bg-[#e9edf2] active:scale-[0.99] sm:min-h-[170px] sm:rounded-2xl sm:px-6 sm:py-5"
+                className="group min-h-[130px] rounded-[10px] border border-[#e8ecef] bg-white px-3.5 py-3 text-left transition hover:bg-[#f7f8fa] active:scale-[0.99] sm:min-h-[170px] sm:rounded-2xl sm:px-6 sm:py-5 dark:border-[#1a1a1a] dark:bg-[#0a0a0a] dark:hover:bg-[#141414]"
               >
                 <span className="mx-auto mb-2 grid h-8 w-10 place-items-center text-[#2895f5] sm:mb-3 sm:h-10 sm:w-12">
                   <svg
@@ -699,12 +839,12 @@ export default function DashboardPage() {
                     />
                   </svg>
                 </span>
-                <span className="block text-[11px] font-medium leading-4 text-[#30353b] sm:text-base sm:leading-5">
+                <span className="block text-[11px] font-medium leading-4 text-[#20252b] sm:text-base sm:leading-5 dark:text-[#e9eef0]">
                   {walletConnection
                     ? `${walletConnection.walletName} connected`
                     : "Connect Wallet"}
                 </span>
-                <span className="mt-1 block text-[10px] leading-[1.35] text-[#737980] sm:text-sm sm:leading-5">
+                <span className="mt-1 block text-[10px] leading-[1.35] text-[#6b7680] sm:text-sm sm:leading-5 dark:text-[#aeb6bd]">
                   {walletConnection
                     ? `${walletConnection.address.slice(0, 6)}…${walletConnection.address.slice(-4)} · ${walletConnection.chainName}`
                     : "Connect MetaMask, Trust Wallet, Coinbase Wallet and other installed wallets."}
@@ -716,15 +856,15 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setBuyCryptoOpen(true)}
-                className="group min-h-[130px] rounded-[10px] bg-[#f0f0f0] px-3.5 py-3 text-left transition hover:bg-[#e9edf2] active:scale-[0.99] sm:min-h-[170px] sm:rounded-2xl sm:px-6 sm:py-5"
+                className="group min-h-[130px] rounded-[10px] border border-[#e8ecef] bg-white px-3.5 py-3 text-left transition hover:bg-[#f7f8fa] active:scale-[0.99] sm:min-h-[170px] sm:rounded-2xl sm:px-6 sm:py-5 dark:border-[#1a1a1a] dark:bg-[#0a0a0a] dark:hover:bg-[#141414]"
               >
                 <span className="mx-auto mb-2 grid h-8 w-10 place-items-center text-[#075b9d] sm:mb-3 sm:h-10 sm:w-12">
                   <Icon name="card" className="h-7 w-7 sm:h-8 sm:w-8" />
                 </span>
-                <span className="block text-[11px] font-medium leading-4 text-[#30353b] sm:text-base sm:leading-5">
+                <span className="block text-[11px] font-medium leading-4 text-[#20252b] sm:text-base sm:leading-5 dark:text-[#e9eef0]">
                   Buy Crypto
                 </span>
-                <span className="mt-1 block text-[10px] leading-[1.35] text-[#737980] sm:text-sm sm:leading-5">
+                <span className="mt-1 block text-[10px] leading-[1.35] text-[#6b7680] sm:text-sm sm:leading-5 dark:text-[#aeb6bd]">
                   Get a live quote and continue through MoonPay checkout.
                 </span>
                 <span className="mt-1.5 block text-[11px] font-medium text-[#0877d1] sm:mt-2 sm:text-sm">
@@ -734,7 +874,7 @@ export default function DashboardPage() {
             </div>
           </section>
 
-          <aside className="hidden rounded-2xl border border-[#eceef1] bg-white p-6 lg:block dark:border-[#293238] dark:bg-[#171e23]">
+          <aside className="hidden rounded-2xl border border-[#eceef1] bg-white p-6 lg:block dark:border-[#1a1a1a] dark:bg-black">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-semibold text-[#343a40]">
@@ -758,7 +898,7 @@ export default function DashboardPage() {
                 {user?.email}
               </p>
             </div>
-            <div className="mt-5 rounded-xl bg-[#f6f8fa] p-4 dark:bg-[#202930]">
+            <div className="mt-5 rounded-xl bg-[#f6f8fa] p-4 dark:bg-[#0a0a0a]">
               <p className="text-sm font-semibold text-[#333a42]">
                 Getting started
               </p>
@@ -789,12 +929,12 @@ export default function DashboardPage() {
               onClick={handleSignOut}
               className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-xl border border-[#e4e7eb] text-sm font-semibold text-[#505760] transition hover:bg-[#f6f7f8] active:scale-[.99]"
             >
-              Sign out of QuiloxLedger
+              Sign out of QuiloxWallet
             </button>
           </aside>
         </div>
 
-        <section className="mt-4 overflow-hidden rounded-t-[18px] bg-white sm:mt-6 sm:rounded-2xl sm:border sm:border-[#eceef1] sm:shadow-[0_8px_26px_rgba(25,36,50,0.035)] dark:bg-[#171e23] dark:sm:border-[#293238]">
+        <section className="mt-4 overflow-hidden rounded-t-[18px] bg-white sm:mt-6 sm:rounded-2xl sm:border sm:border-[#eceef1] sm:shadow-[0_8px_26px_rgba(25,36,50,0.035)] dark:bg-black dark:sm:border-[#293238]">
           <div className="flex justify-center pt-2 sm:hidden">
             <span className="h-[3px] w-9 rounded-full bg-[#6a6d70]" />
           </div>

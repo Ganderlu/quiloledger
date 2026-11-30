@@ -473,7 +473,7 @@ export function BuyCryptoModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="buy-crypto-title"
-          className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#344149] dark:bg-[#171e23]"
+          className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#262626] dark:bg-black"
         >
           <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#dfe4e7] sm:hidden" />
           <div className="flex items-start justify-between gap-4">
@@ -496,14 +496,14 @@ export function BuyCryptoModal({
               type="button"
               aria-label="Close buy crypto"
               onClick={closeModal}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] active:scale-95 dark:bg-[#29343a] dark:text-[#d0d8dc]"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] active:scale-95 dark:bg-[#1a1a1a] dark:text-[#d0d8dc]"
             >
               ×
             </button>
           </div>
 
           {loadingCurrencies ? (
-            <div className="mt-5 rounded-2xl bg-[#f6f8f9] px-4 py-8 text-center text-xs text-[#7f8a91] dark:bg-[#202930]">
+            <div className="mt-5 rounded-2xl bg-[#f6f8f9] px-4 py-8 text-center text-xs text-[#7f8a91] dark:bg-[#0a0a0a]">
               Loading MoonPay-supported currencies…
             </div>
           ) : currencies.length ? (
@@ -511,7 +511,7 @@ export function BuyCryptoModal({
               <div className="mt-5 grid grid-cols-[minmax(0,1fr)_125px] gap-2.5">
                 <label className="text-[10px] font-semibold text-[#758189]">
                   You pay
-                  <span className="mt-1.5 flex h-12 overflow-hidden rounded-xl border border-[#e1e7e9] bg-white focus-within:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#182126]">
+                  <span className="mt-1.5 flex h-12 overflow-hidden rounded-xl border border-[#e1e7e9] bg-white focus-within:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414]">
                     <input
                       aria-label="Purchase amount"
                       type="number"
@@ -533,7 +533,7 @@ export function BuyCryptoModal({
                     onChange={(event) =>
                       setSelectedFiatCode(event.target.value)
                     }
-                    className="mt-1.5 h-12 w-full rounded-xl border border-[#e1e7e9] bg-white px-2 text-xs font-semibold uppercase text-[#3e4a51] outline-none focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#182126] dark:text-[#e0e6e9]"
+                    className="mt-1.5 h-12 w-full rounded-xl border border-[#e1e7e9] bg-white px-2 text-xs font-semibold uppercase text-[#3e4a51] outline-none focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#e0e6e9]"
                   >
                     {fiatCurrencies.map((item) => (
                       <option key={item.code} value={item.code}>
@@ -552,7 +552,7 @@ export function BuyCryptoModal({
                   onChange={(event) =>
                     setSelectedCurrencyCode(event.target.value)
                   }
-                  className="mt-1.5 h-12 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 text-sm font-semibold text-[#3e4a51] outline-none focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#182126] dark:text-[#e0e6e9]"
+                  className="mt-1.5 h-12 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 text-sm font-semibold text-[#3e4a51] outline-none focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#e0e6e9]"
                 >
                   {cryptoCurrencies.map((item) => (
                     <option key={item.code} value={item.code}>
@@ -566,7 +566,7 @@ export function BuyCryptoModal({
               </label>
 
               {selectedCrypto ? (
-                <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#f6f8f9] p-3 dark:bg-[#202930]">
+                <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#f6f8f9] p-3 dark:bg-[#0a0a0a]">
                   {selectedMarketCoin?.image ? (
                     <Image
                       src={selectedMarketCoin.image}
@@ -620,13 +620,13 @@ export function BuyCryptoModal({
                   address.
                 </p>
               ) : (
-                <p className="mt-3 rounded-xl bg-[#f6f8f9] px-3 py-2.5 text-[10px] leading-5 text-[#7f8a91] dark:bg-[#202930]">
+                <p className="mt-3 rounded-xl bg-[#f6f8f9] px-3 py-2.5 text-[10px] leading-5 text-[#7f8a91] dark:bg-[#0a0a0a]">
                   MoonPay will ask you to enter and confirm a receiving wallet
                   address in its secure checkout.
                 </p>
               )}
 
-              <div className="mt-3 rounded-2xl border border-[#e5ebed] bg-white p-3.5 dark:border-[#344149] dark:bg-[#1b2429]">
+              <div className="mt-3 rounded-2xl border border-[#e5ebed] bg-white p-3.5 dark:border-[#262626] dark:bg-[#141414]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11px] text-[#7f8a91]">
                     Estimated crypto
@@ -664,7 +664,7 @@ export function BuyCryptoModal({
                             )}
                       </span>
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between border-t border-[#edf0f1] pt-2.5 dark:border-[#344149]">
+                    <div className="mt-2.5 flex items-center justify-between border-t border-[#edf0f1] pt-2.5 dark:border-[#262626]">
                       <span className="text-[11px] font-semibold text-[#59656d] dark:text-[#d3dbe0]">
                         Estimated total
                       </span>
@@ -744,7 +744,7 @@ export function BuyCryptoModal({
               ) : null}
             </>
           ) : !loadingCurrencies && !error ? (
-            <div className="mt-5 rounded-2xl bg-[#f6f8f9] px-4 py-8 text-center text-xs text-[#7f8a91] dark:bg-[#202930]">
+            <div className="mt-5 rounded-2xl bg-[#f6f8f9] px-4 py-8 text-center text-xs text-[#7f8a91] dark:bg-[#0a0a0a]">
               MoonPay has no supported currencies available for this account.
             </div>
           ) : error ? (

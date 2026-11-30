@@ -109,7 +109,7 @@ export default function ProfilePage() {
     : "Recent";
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="" />
 
       <main className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-5 sm:px-6 sm:pb-12 sm:pt-9 lg:px-10">

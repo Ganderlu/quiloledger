@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "QuiloxLedger",
-  description: "QuiloxLedger online wallet",
+  title: "QuiloxWallet",
+  description: "QuiloxWallet online wallet",
 };
 
 export default async function RootLayout({

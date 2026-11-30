@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const slides = [
   {
-    eyebrow: "WELCOME TO QUILOXLEDGER",
+    eyebrow: "WELCOME TO QUILOXWALLET",
     title: "A clearer view of your crypto",
     description:
       "Explore digital assets and wallet tools in one thoughtfully designed place.",
@@ -32,7 +32,7 @@ const slides = [
     eyebrow: "BUILT AROUND YOU",
     title: "A simpler way to get started",
     description:
-      "Create an account or sign in to continue to your QuiloxLedger experience.",
+      "Create an account or sign in to continue to your QuiloxWallet experience.",
     icon: "shield",
     accent: "from-sky-400 to-blue-600",
   },
@@ -339,7 +339,7 @@ export default function WelcomePage() {
             </div>
 
             <p className="mt-7 text-center text-xs text-slate-300/55">
-              By continuing, you agree to use QuiloxLedger responsibly.
+              By continuing, you agree to use QuiloxWallet responsibly.
             </p>
           </section>
         )}

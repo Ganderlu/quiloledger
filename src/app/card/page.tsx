@@ -532,7 +532,7 @@ export default function CardPage() {
   }
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="Card" />
 
       <main className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-6 sm:pb-12 sm:pt-9 lg:px-10">
@@ -854,7 +854,7 @@ export default function CardPage() {
                   Request your Quilox virtual card
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[#77808a]">
-                  Issue a virtual card to your QuiloxLedger account and start
+                  Issue a virtual card to your QuiloxWallet account and start
                   paying online straight away. Your card details are stored on
                   your account and shown only to you.
                 </p>

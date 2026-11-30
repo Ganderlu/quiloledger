@@ -295,8 +295,8 @@ export default function CoinDetailPage() {
   }
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
-      <WalletPageHeader active="Home" />
+    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
+      <WalletPageHeader active="All Coins" />
 
       <main className="mx-auto w-full max-w-[1000px] px-3 pb-28 pt-4 sm:px-6 sm:pb-12 sm:pt-7">
         <Link
@@ -330,8 +330,8 @@ export default function CoinDetailPage() {
 
         {coin ? (
           <>
-            <section className="overflow-hidden rounded-2xl border border-[#e8ecef] bg-white shadow-[0_8px_28px_rgba(25,36,50,0.04)] dark:border-[#293238] dark:bg-[#171e23]">
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[#eff1f3] px-3 py-3.5 sm:px-6 dark:border-[#293238]">
+            <section className="overflow-hidden rounded-2xl border border-[#e8ecef] bg-white shadow-[0_8px_28px_rgba(25,36,50,0.04)] dark:border-[#1a1a1a] dark:bg-black">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[#eff1f3] px-3 py-3.5 sm:px-6 dark:border-[#1a1a1a]">
                 <span />
                 <div className="text-center">
                   <h1 className="text-[15px] font-bold text-[#343a40] sm:text-lg dark:text-[#edf1f3]">
@@ -428,7 +428,7 @@ export default function CoinDetailPage() {
               </div>
             </section>
 
-            <section className="mt-3 overflow-hidden rounded-2xl border border-[#e8ecef] bg-white shadow-[0_5px_20px_rgba(25,36,50,0.025)] dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="mt-3 overflow-hidden rounded-2xl border border-[#e8ecef] bg-white shadow-[0_5px_20px_rgba(25,36,50,0.025)] dark:border-[#1a1a1a] dark:bg-black">
               <div className="flex items-center justify-between px-4 pb-3 pt-4 sm:px-5">
                 <div>
                   <h2 className="text-sm font-bold text-[#3d454c] dark:text-[#edf1f3]">
@@ -439,13 +439,13 @@ export default function CoinDetailPage() {
                   </p>
                 </div>
                 <span
-                  title="Balances show confirmed QuiloxLedger holdings. Market prices are informational."
-                  className="grid h-6 w-6 place-items-center rounded-full bg-[#f2f4f5] text-[11px] font-bold text-[#77828a] dark:bg-[#263138]"
+                  title="Balances show confirmed QuiloxWallet holdings. Market prices are informational."
+                  className="grid h-6 w-6 place-items-center rounded-full bg-[#f2f4f5] text-[11px] font-bold text-[#77828a] dark:bg-[#1a1a1a]"
                 >
                   i
                 </span>
               </div>
-              <div className="grid grid-cols-2 border-t border-[#eff1f3] dark:border-[#293238]">
+              <div className="grid grid-cols-2 border-t border-[#eff1f3] dark:border-[#1a1a1a]">
                 <div className="px-4 py-3.5 text-center sm:py-4">
                   <p className="text-[11px] text-[#8d969d]">Available</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-[#444b51] dark:text-[#e3e9ec]">
@@ -457,7 +457,7 @@ export default function CoinDetailPage() {
                       : "Balance hidden"}
                   </p>
                 </div>
-                <div className="border-l border-[#eff1f3] px-4 py-3.5 text-center sm:py-4 dark:border-[#293238]">
+                <div className="border-l border-[#eff1f3] px-4 py-3.5 text-center sm:py-4 dark:border-[#1a1a1a]">
                   <p className="text-[11px] text-[#8d969d]">Frozen</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-[#444b51] dark:text-[#e3e9ec]">
                     {balanceVisible ? formatBalance(currency) : "••••"}
@@ -473,7 +473,7 @@ export default function CoinDetailPage() {
 
             <section
               aria-label={`${coin.name} actions`}
-              className="mt-3 grid grid-cols-5 gap-1.5 rounded-2xl border border-[#e8ecef] bg-white px-2 py-3 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:gap-3 sm:px-5 sm:py-4 dark:border-[#293238] dark:bg-[#171e23]"
+              className="mt-3 grid grid-cols-5 gap-1.5 rounded-2xl border border-[#e8ecef] bg-white px-2 py-3 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:gap-3 sm:px-5 sm:py-4 dark:border-[#1a1a1a] dark:bg-black"
             >
               {[
                 {
@@ -534,7 +534,7 @@ export default function CoinDetailPage() {
               ))}
             </section>
 
-            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:p-5 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:p-5 dark:border-[#1a1a1a] dark:bg-black">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-[#3d454c] dark:text-[#edf1f3]">
                   History
@@ -545,7 +545,7 @@ export default function CoinDetailPage() {
                   </span>
                 ) : null}
               </div>
-              <div className="mt-3 rounded-xl border border-[#e9ecee] bg-[#fafbfb] px-4 py-5 dark:border-[#293238] dark:bg-[#202930]">
+              <div className="mt-3 rounded-xl border border-[#e9ecee] bg-[#fafbfb] px-4 py-5 dark:border-[#1a1a1a] dark:bg-[#0a0a0a]">
                 <p className="text-xs font-medium text-[#69737b] dark:text-[#c4cdd2]">
                   You have not made any transactions with this coin yet.
                 </p>
@@ -555,7 +555,7 @@ export default function CoinDetailPage() {
               </div>
             </section>
 
-            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:p-5 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_5px_20px_rgba(25,36,50,0.025)] sm:p-5 dark:border-[#1a1a1a] dark:bg-black">
               <div className="mb-2 flex items-center justify-between">
                 <div>
                   <h2 className="text-sm font-bold text-[#3d454c] dark:text-[#edf1f3]">
@@ -567,7 +567,7 @@ export default function CoinDetailPage() {
                 </div>
                 <div
                   aria-label="Chart range"
-                  className="flex items-center gap-1 rounded-lg bg-[#f3f5f6] p-1 dark:bg-[#202930]"
+                  className="flex items-center gap-1 rounded-lg bg-[#f3f5f6] p-1 dark:bg-[#0a0a0a]"
                 >
                   {(
                     [
@@ -592,14 +592,14 @@ export default function CoinDetailPage() {
                   ))}
                 </div>
               </div>
-              <div className="relative h-[155px] overflow-hidden rounded-xl bg-[#f8fafb] px-1 py-2 dark:bg-[#202930] sm:h-[205px]">
+              <div className="relative h-[155px] overflow-hidden rounded-xl bg-[#f8fafb] px-1 py-2 dark:bg-[#0a0a0a] sm:h-[205px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 flex flex-col justify-between px-3 py-5"
                 >
-                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#334047]" />
-                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#334047]" />
-                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#334047]" />
+                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#262626]" />
+                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#262626]" />
+                  <span className="border-t border-dashed border-[#e8edef] dark:border-[#262626]" />
                 </div>
                 {chartPath ? (
                   <svg
@@ -636,7 +636,7 @@ export default function CoinDetailPage() {
               </div>
             </section>
 
-            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 sm:p-5 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="mt-3 rounded-2xl border border-[#e8ecef] bg-white p-4 sm:p-5 dark:border-[#1a1a1a] dark:bg-black">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-[#3d454c] dark:text-[#edf1f3]">
                   Market statistics
@@ -659,7 +659,7 @@ export default function CoinDetailPage() {
                 ].map(([label, value]) => (
                   <div
                     key={label as string}
-                    className="rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#202930]"
+                    className="rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#0a0a0a]"
                   >
                     <p className="text-[10px] text-[#929aa1]">{label}</p>
                     <p className="mt-1 truncate text-xs font-semibold tabular-nums text-[#475159] dark:text-[#d9e0e4]">
@@ -703,7 +703,7 @@ export default function CoinDetailPage() {
           {notice}
         </div>
       ) : null}
-      <MobileWalletNav active="Home" />
+      <MobileWalletNav active="All Coins" />
     </div>
   );
 }

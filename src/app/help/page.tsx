@@ -143,7 +143,7 @@ const categories = [
   {
     id: "cards",
     title: "Cards",
-    description: "Manage your QuiloxLedger card.",
+    description: "Manage your QuiloxWallet card.",
     icon: "card" as const,
   },
   {
@@ -166,7 +166,7 @@ type Article = {
 
 const articles: Article[] = [
   {
-    title: "Create your QuiloxLedger wallet",
+    title: "Create your QuiloxWallet wallet",
     category: "getting-started",
     categoryLabel: "Getting started",
     excerpt:
@@ -328,7 +328,7 @@ const faqs = [
       "Market prices and card activity are sample values used to demonstrate the interface. Live market data and payment services are not connected yet, so no real funds move.",
   },
   {
-    question: "Can I use QuiloxLedger on my phone?",
+    question: "Can I use QuiloxWallet on my phone?",
     answer:
       "Yes. The wallet is designed to work on phones, tablets, and desktop. Key actions such as Send, Receive, Swap, and Card are available from the wallet navigation.",
   },

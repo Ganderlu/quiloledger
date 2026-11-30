@@ -193,7 +193,7 @@ const dropdowns = {
   Features: [
     {
       label: "Explore features",
-      description: "See what QuiloxLedger offers",
+      description: "See what QuiloxWallet offers",
       href: "#features",
       icon: "features" as const,
     },
@@ -205,7 +205,7 @@ const dropdowns = {
     },
     {
       label: "Product overview",
-      description: "Learn about QuiloxLedger",
+      description: "Learn about QuiloxWallet",
       href: "#about",
       icon: "explorer" as const,
     },
@@ -282,13 +282,13 @@ export function SiteHeader() {
     pathname === "/settings" ||
     pathname === "/send" ||
     pathname === "/receive" ||
+    pathname === "/profile" ||
     pathname === "/admin"
   ) {
     return null;
   }
 
-  const isMobileWalletRoute =
-    pathname === "/profile" || pathname.startsWith("/coin/");
+  const isMobileWalletRoute = pathname.startsWith("/coin/");
   const overImage = isHome && !scrolled;
 
   const navLink = overImage
@@ -330,7 +330,7 @@ export function SiteHeader() {
               overImage ? "text-white" : "text-blue-700 dark:text-white"
             }`}
           >
-            QuiloxLedger
+            QuiloxWallet
           </span>
         </Link>
 

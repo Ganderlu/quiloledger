@@ -78,7 +78,7 @@ function LoginIcon({ name }: { name: "mail" | "lock" | "eye" | "eyeOff" }) {
 function LoginBrand() {
   return (
     <div
-      aria-label="QuiloxLedger"
+      aria-label="QuiloxWallet"
       className="relative grid h-14 w-14 place-items-center text-[#18c9c2] sm:h-[76px] sm:w-[76px]"
     >
       <span className="absolute left-0 top-[10px] h-3 w-3 rounded-full bg-current" />
@@ -168,7 +168,7 @@ export default function LoginPage() {
 
       <Link
         href="/"
-        aria-label="QuiloxLedger home"
+        aria-label="QuiloxWallet home"
         className="mb-5 shrink-0 transition hover:scale-[1.03] active:scale-95 sm:mb-10"
       >
         <LoginBrand />
@@ -297,7 +297,7 @@ export default function LoginPage() {
       </section>
 
       <p className="mt-4 text-center text-xs text-white/50 sm:mt-6">
-        Secure access to your QuiloxLedger account
+        Secure access to your QuiloxWallet account
       </p>
     </div>
   );

@@ -555,7 +555,7 @@ export default function MarketsPage() {
 
   if (checkingAuth || !user) {
     return (
-      <div className="grid min-h-[70vh] place-items-center bg-[#f7f8fa] px-4 dark:bg-[#101619]">
+      <div className="grid min-h-[70vh] place-items-center bg-[#f7f8fa] px-4 dark:bg-black">
         <p className="text-sm text-[#7b858d]">Loading live markets…</p>
       </div>
     );
@@ -583,7 +583,7 @@ export default function MarketsPage() {
   const showInsights = tab === "overview" && !query.trim();
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="Markets" />
 
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10">
@@ -597,7 +597,7 @@ export default function MarketsPage() {
             </h1>
           </div>
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-2 rounded-full border border-[#e4e9e7] bg-white px-3 py-2 text-[10px] font-semibold text-[#68736d] sm:inline-flex dark:border-[#293238] dark:bg-[#171e23] dark:text-[#c7d0d5]">
+            <span className="hidden items-center gap-2 rounded-full border border-[#e4e9e7] bg-white px-3 py-2 text-[10px] font-semibold text-[#68736d] sm:inline-flex dark:border-[#1a1a1a] dark:bg-black dark:text-[#c7d0d5]">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
                   error ? "bg-[#d9a642]" : "bg-[#20a95a]"
@@ -610,7 +610,7 @@ export default function MarketsPage() {
               onClick={() => setRefreshKey((key) => key + 1)}
               disabled={loading}
               aria-label="Refresh market data"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e9ed] bg-white text-[#53606a] transition hover:bg-[#f8fafb] disabled:cursor-wait disabled:opacity-60 active:scale-[.98] dark:border-[#293238] dark:bg-[#171e23] dark:text-[#d4dde1]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e9ed] bg-white text-[#53606a] transition hover:bg-[#f8fafb] disabled:cursor-wait disabled:opacity-60 active:scale-[.98] dark:border-[#1a1a1a] dark:bg-black dark:text-[#d4dde1]"
             >
               <svg
                 aria-hidden="true"
@@ -629,7 +629,7 @@ export default function MarketsPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex gap-1.5 overflow-x-auto rounded-2xl bg-[#eef1f3] p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-[#1b2227]">
+        <div className="mt-4 flex gap-1.5 overflow-x-auto rounded-2xl bg-[#eef1f3] p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-[#141414]">
           {tabs.map((t) => {
             const selected = tab === t.id;
             return (
@@ -688,7 +688,7 @@ export default function MarketsPage() {
                   />
                 </div>
               ) : (
-                <div className="mt-3 rounded-2xl border border-[#e9ecef] bg-white p-5 text-sm text-[#7c858d] dark:border-[#293238] dark:bg-[#171e23]">
+                <div className="mt-3 rounded-2xl border border-[#e9ecef] bg-white p-5 text-sm text-[#7c858d] dark:border-[#1a1a1a] dark:bg-black">
                   AI analysis will appear once live market data loads.
                 </div>
               )}
@@ -701,7 +701,7 @@ export default function MarketsPage() {
                   <span aria-hidden="true">🔥</span>
                 </h2>
                 <div className="flex items-center gap-1.5">
-                  <div className="flex items-center gap-1 rounded-xl bg-[#eef1f3] p-1 dark:bg-[#1b2227]">
+                  <div className="flex items-center gap-1 rounded-xl bg-[#eef1f3] p-1 dark:bg-[#141414]">
                     <button
                       type="button"
                       aria-label="Sector grid view"
@@ -746,7 +746,7 @@ export default function MarketsPage() {
                   ))}
                 </div>
               ) : (
-                <div className="mt-3 divide-y divide-[#eef1f3] overflow-hidden rounded-2xl border border-[#e9ecef] bg-white dark:divide-[#293238] dark:border-[#293238] dark:bg-[#171e23]">
+                <div className="mt-3 divide-y divide-[#eef1f3] overflow-hidden rounded-2xl border border-[#e9ecef] bg-white dark:divide-[#1a1a1a] dark:border-[#1a1a1a] dark:bg-black">
                   {sectors.map((sector) => {
                     const positive = sector.change >= 0;
                     return (
@@ -791,11 +791,11 @@ export default function MarketsPage() {
 
         <section
           id="market-list"
-          className="mt-6 overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.035)] dark:border-[#293238] dark:bg-[#171e23]"
+          className="mt-6 overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.035)] dark:border-[#1a1a1a] dark:bg-black"
         >
-          <div className="border-b border-[#edf0f2] p-4 sm:p-5 dark:border-[#293238]">
+          <div className="border-b border-[#edf0f2] p-4 sm:p-5 dark:border-[#1a1a1a]">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-xl border border-[#e6eaed] bg-[#fafbfc] px-3.5 transition focus-within:border-[#9dbed3] sm:max-w-[440px] dark:border-[#364149] dark:bg-[#202930]">
+              <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-xl border border-[#e6eaed] bg-[#fafbfc] px-3.5 transition focus-within:border-[#9dbed3] sm:max-w-[440px] dark:border-[#262626] dark:bg-[#0a0a0a]">
                 <span className="text-[#7c858d]">
                   <SearchIcon />
                 </span>
@@ -819,7 +819,7 @@ export default function MarketsPage() {
                 ) : null}
               </label>
 
-              <label className="flex h-11 items-center gap-2 rounded-xl border border-[#e6eaed] bg-white px-3 text-xs font-medium text-[#67717a] dark:border-[#364149] dark:bg-[#171e23] dark:text-[#d0d9de]">
+              <label className="flex h-11 items-center gap-2 rounded-xl border border-[#e6eaed] bg-white px-3 text-xs font-medium text-[#67717a] dark:border-[#262626] dark:bg-black dark:text-[#d0d9de]">
                 <span className="hidden sm:inline">Sort</span>
                 <select
                   aria-label="Sort market assets"
@@ -844,7 +844,7 @@ export default function MarketsPage() {
                 className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition active:scale-[.98] ${
                   watchlistOnly
                     ? "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300"
-                    : "border-[#e6eaed] bg-white text-[#67717a] hover:bg-[#f8f9fa] dark:border-[#364149] dark:bg-[#171e23] dark:text-[#d0d9de]"
+                    : "border-[#e6eaed] bg-white text-[#67717a] hover:bg-[#f8f9fa] dark:border-[#262626] dark:bg-black dark:text-[#d0d9de]"
                 }`}
               >
                 <StarIcon filled={watchlistOnly} />
@@ -868,7 +868,7 @@ export default function MarketsPage() {
                   className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold transition active:scale-[.97] sm:text-xs ${
                     filter === value
                       ? "bg-[#0b5f9e] text-white shadow-sm"
-                      : "bg-[#f2f4f5] text-[#69737c] hover:bg-[#e9eef1] dark:bg-[#232d33] dark:text-[#c7d0d5] dark:hover:bg-[#2b373e]"
+                      : "bg-[#f2f4f5] text-[#69737c] hover:bg-[#e9eef1] dark:bg-[#141414] dark:text-[#c7d0d5] dark:hover:bg-[#1a1a1a]"
                   }`}
                 >
                   {label}
@@ -900,7 +900,7 @@ export default function MarketsPage() {
             </p>
           </div>
 
-          <div className="hidden grid-cols-[56px_minmax(220px,1fr)_minmax(130px,.7fr)_130px_minmax(130px,.7fr)_44px] items-center gap-3 border-y border-[#eff1f3] bg-[#fafbfc] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#969da4] md:grid dark:border-[#293238] dark:bg-[#202930]">
+          <div className="hidden grid-cols-[56px_minmax(220px,1fr)_minmax(130px,.7fr)_130px_minmax(130px,.7fr)_44px] items-center gap-3 border-y border-[#eff1f3] bg-[#fafbfc] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#969da4] md:grid dark:border-[#1a1a1a] dark:bg-[#0a0a0a]">
             <span>Rank</span>
             <span>Asset</span>
             <span className="text-right">Price</span>
@@ -909,7 +909,7 @@ export default function MarketsPage() {
             <span className="sr-only">Watchlist</span>
           </div>
 
-          <div className="divide-y divide-[#f0f2f3] dark:divide-[#293238]">
+          <div className="divide-y divide-[#f0f2f3] dark:divide-[#1a1a1a]">
             {visibleCoins.map((coin, index) => {
               const change = coin.price_change_percentage_24h;
               const positive = (change ?? 0) >= 0;
@@ -1022,7 +1022,7 @@ export default function MarketsPage() {
             ) : null}
             {!loading && !error && visibleCoins.length === 0 ? (
               <div className="px-4 py-14 text-center">
-                <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#222c32]">
+                <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#141414]">
                   <SearchIcon />
                 </div>
                 <p className="mt-3 text-sm font-semibold text-[#4d565e] dark:text-[#e2e7ea]">
@@ -1041,7 +1041,7 @@ export default function MarketsPage() {
             ) : null}
           </div>
 
-          <div className="border-t border-[#eff1f3] bg-[#fafbfc] px-4 py-3 text-[10px] leading-5 text-[#89929a] sm:px-5 dark:border-[#293238] dark:bg-[#202930] dark:text-[#b6c0c6]">
+          <div className="border-t border-[#eff1f3] bg-[#fafbfc] px-4 py-3 text-[10px] leading-5 text-[#89929a] sm:px-5 dark:border-[#1a1a1a] dark:bg-[#0a0a0a] dark:text-[#b6c0c6]">
             Prices, rankings, market caps, and 24-hour changes are provided by
             CoinGecko and may be delayed. AI signals and sector groupings are
             derived for informational purposes only and are not financial

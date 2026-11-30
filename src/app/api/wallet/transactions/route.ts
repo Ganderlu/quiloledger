@@ -117,6 +117,37 @@ export async function POST(request: NextRequest) {
 
   try {
     const { db } = getFirebaseAdminServices();
+
+    // Link the purchase to its MoonPay transaction so the webhook can find it
+    // without a collection-group index, and pick up an update that arrived first.
+    let verification = "moonpay_sdk_callback_unverified";
+    let status = "reported";
+    if (providerTransactionId) {
+      const mappingRef = db
+        .collection("moonpayTransactions")
+        .doc(providerTransactionId);
+      await mappingRef.set(
+        {
+          uid: session.uid,
+          transactionId,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+      const mapping = await mappingRef.get();
+      if (mapping.get("verification") === "moonpay_webhook_verified") {
+        verification = "moonpay_webhook_verified";
+        const moonpayStatus = mapping.get("moonpayStatus");
+        if (
+          moonpayStatus === "confirmed" ||
+          moonpayStatus === "failed" ||
+          moonpayStatus === "pending"
+        ) {
+          status = moonpayStatus;
+        }
+      }
+    }
+
     const transactionRef = db
       .collection("users")
       .doc(session.uid)
@@ -131,8 +162,8 @@ export async function POST(request: NextRequest) {
           type: "buy",
           provider: "moonpay",
           providerTransactionId,
-          status: "reported",
-          verification: "moonpay_sdk_callback_unverified",
+          status,
+          verification,
           assetCode,
           networkCode,
           fiatAmount,

@@ -16,7 +16,7 @@ export default function Home() {
 
             <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-white/80 sm:text-lg">
               Unlock the power of your cryptocurrency assets and explore the
-              world of Web3 with QuiloxLedger.
+              world of Web3 with QuiloxWallet.
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -702,7 +702,7 @@ export default function Home() {
                 Browse a world of dApps
               </h2>
               <p className="mt-4 text-pretty text-base leading-7 text-zinc-700 dark:text-zinc-300 sm:text-lg">
-                Access Web3 and DeFi opportunities with the QuiloxLedger dApp
+                Access Web3 and DeFi opportunities with the QuiloxWallet dApp
                 browser.
               </p>
             </div>
@@ -889,7 +889,7 @@ export default function Home() {
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
                   <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  Join the QuiloxLedger community
+                  Join the QuiloxWallet community
                 </div>
 
                 <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
@@ -1111,7 +1111,7 @@ export default function Home() {
                     </svg>
                   </div>
                   <span className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
-                    QuiloxLedger
+                    QuiloxWallet
                   </span>
                 </div>
 
@@ -1309,7 +1309,7 @@ export default function Home() {
 
             <div className="mt-16 flex flex-col items-center justify-between gap-8 border-t border-zinc-200 pt-8 dark:border-zinc-800 sm:flex-row">
               <p className="text-xs text-zinc-500 dark:text-zinc-500">
-                © {new Date().getFullYear()} QuiloxLedger. All rights reserved.
+                © {new Date().getFullYear()} QuiloxWallet. All rights reserved.
                 Built for the future of Web3.
               </p>
 

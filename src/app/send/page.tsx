@@ -191,7 +191,7 @@ export default function SendPage() {
   }
 
   return (
-    <>
+    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-black text-[#e9eef0]">
       <WalletPageHeader active="Send" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 pb-28 sm:px-6 sm:py-10 sm:pb-10">
         <div className="mx-auto max-w-xl">
@@ -349,6 +349,6 @@ export default function SendPage() {
         onProviderChange={setWalletProvider}
       />
       <MobileWalletNav active="Send" />
-    </>
+    </div>
   );
 }

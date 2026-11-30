@@ -44,6 +44,15 @@ export async function POST(request: NextRequest) {
 
   try {
     const url = new URL(input.urlForSignature);
+    const queryStart = input.urlForSignature.indexOf("?");
+    const fragmentStart = input.urlForSignature.indexOf("#", queryStart);
+    const queryString =
+      queryStart < 0
+        ? ""
+        : input.urlForSignature.slice(
+            queryStart,
+            fragmentStart < 0 ? undefined : fragmentStart,
+          );
     const environment =
       process.env.NEXT_PUBLIC_MOONPAY_ENVIRONMENT === "production"
         ? "production"
@@ -57,7 +66,9 @@ export async function POST(request: NextRequest) {
     if (
       url.protocol !== "https:" ||
       url.hostname !== allowedHost ||
+      url.pathname !== "/" ||
       url.searchParams.get("apiKey") !== apiKey ||
+      !queryString ||
       !/^0x[a-fA-F0-9]{40}$/.test(walletAddress) ||
       !/^[a-z0-9_-]{2,40}$/i.test(url.searchParams.get("currencyCode") ?? "") ||
       !Number.isFinite(amount) ||
@@ -71,7 +82,9 @@ export async function POST(request: NextRequest) {
     }
 
     const signature = createHmac("sha256", secretKey)
-      .update(url.search)
+      // Preserve the SDK's exact encoded query bytes; even normalization changes
+      // the HMAC and causes MoonPay's widget to reject the signature.
+      .update(queryString)
       .digest("base64");
     return NextResponse.json(
       { signature },

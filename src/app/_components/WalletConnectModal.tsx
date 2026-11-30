@@ -10,6 +10,8 @@ export type WalletConnection = {
   nativeSymbol: string;
   nativeBalance: string;
   walletName: string;
+  /** True when the address was entered manually and has no signing provider. */
+  manual?: boolean;
 };
 
 type WalletProviderInfo = {
@@ -101,6 +103,29 @@ const walletInstallLinks = [
 
 const storageKey = "qlx-wallet-connection";
 
+const evmAddressPattern = /^0x[a-fA-F0-9]{40}$/;
+
+/** Read a native balance straight from a public RPC endpoint (no provider). */
+async function fetchNativeBalance(rpcUrl: string, address: string) {
+  try {
+    const response = await fetch(rpcUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getBalance",
+        params: [address, "latest"],
+      }),
+    });
+    if (!response.ok) return null;
+    const payload = (await response.json()) as { result?: unknown };
+    return typeof payload.result === "string" ? payload.result : null;
+  } catch {
+    return null;
+  }
+}
+
 function identifyWallet(provider: BrowserWalletProvider) {
   if (provider.isTrust) return "Trust Wallet";
   if (provider.isCoinbaseWallet) return "Coinbase Wallet";
@@ -148,9 +173,19 @@ export function WalletConnectModal({
   const [connecting, setConnecting] = useState("");
   const [loadingBalance, setLoadingBalance] = useState(false);
   const [error, setError] = useState("");
+  const [view, setView] = useState<"list" | "install">("list");
+  const [selectedWallet, setSelectedWallet] = useState<{
+    name: string;
+    href: string;
+  } | null>(null);
+  const [manualAddress, setManualAddress] = useState("");
+  const [manualChainId, setManualChainId] = useState("0x1");
+  const [connectingManual, setConnectingManual] = useState(false);
   const activeProvider = useRef<BrowserWalletProvider | null>(null);
   const activeWalletName = useRef("");
   const connectedAddress = useRef("");
+  const manualChainIdRef = useRef("0x1");
+  const restoredManualRef = useRef("");
   const refreshConnectionRef = useRef<() => Promise<void>>(async () => {});
   const eventListeners = useRef<
     { event: string; listener: (value: unknown) => void }[]
@@ -167,23 +202,29 @@ export function WalletConnectModal({
   const refreshConnection = useCallback(async () => {
     const provider = activeProvider.current;
     const address = connectedAddress.current;
-    if (!provider || !address) return;
+    if (!address) return;
 
     setLoadingBalance(true);
     try {
-      const chainId = await provider.request<string>({ method: "eth_chainId" });
+      const chainId = provider
+        ? await provider.request<string>({ method: "eth_chainId" })
+        : manualChainIdRef.current || "0x1";
       const chain = chainDetails[chainId.toLowerCase()];
       let nativeBalance = "Unavailable";
       if (chain) {
         try {
-          const balanceHex = await provider.request<string>({
-            method: "eth_getBalance",
-            params: [address, "latest"],
-          });
-          const amount = Number(BigInt(balanceHex)) / 1e18;
-          nativeBalance = Number.isFinite(amount)
-            ? amount.toFixed(6)
-            : "Unavailable";
+          const balanceHex = provider
+            ? await provider.request<string>({
+                method: "eth_getBalance",
+                params: [address, "latest"],
+              })
+            : await fetchNativeBalance(chain.rpcUrls[0], address);
+          if (balanceHex) {
+            const amount = Number(BigInt(balanceHex)) / 1e18;
+            nativeBalance = Number.isFinite(amount)
+              ? amount.toFixed(6)
+              : "Unavailable";
+          }
         } catch {}
       }
 
@@ -194,6 +235,7 @@ export function WalletConnectModal({
         nativeSymbol: chain?.symbol ?? "Native token",
         nativeBalance,
         walletName: activeWalletName.current || "Browser wallet",
+        manual: !provider,
       });
     } catch (refreshError) {
       setError(friendlyWalletError(refreshError));
@@ -265,7 +307,15 @@ export function WalletConnectModal({
   }, [open]);
 
   useEffect(() => {
-    if (!open || !wallets.length || activeProvider.current) return;
+    if (!open) return;
+    setView("list");
+    setSelectedWallet(null);
+    setManualAddress("");
+    setError("");
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || activeProvider.current) return;
     let saved: WalletConnection | null = connection;
     if (!saved) {
       try {
@@ -274,6 +324,21 @@ export function WalletConnectModal({
     }
     if (!saved) return;
 
+    if (saved.manual) {
+      if (typeof saved.address !== "string") return;
+      if (restoredManualRef.current === saved.address) return;
+      restoredManualRef.current = saved.address;
+      activeProvider.current = null;
+      activeWalletName.current = saved.walletName || "Watch-only wallet";
+      connectedAddress.current = saved.address;
+      manualChainIdRef.current = saved.chainId || "0x1";
+      setManualChainId(saved.chainId || "0x1");
+      onProviderChange?.(null);
+      void refreshConnectionRef.current();
+      return;
+    }
+
+    if (!wallets.length) return;
     const wallet = wallets.find((item) => item.info.name === saved?.walletName);
     if (!wallet) {
       publishConnection(null);
@@ -375,6 +440,40 @@ export function WalletConnectModal({
     }
   }
 
+  async function connectManualAddress() {
+    const address = manualAddress.trim();
+    if (!evmAddressPattern.test(address)) {
+      setError(
+        "Enter a valid wallet address: 0x followed by 40 hexadecimal characters.",
+      );
+      return;
+    }
+    if (!chainDetails[manualChainId]) {
+      setError("Choose a supported network for this address.");
+      return;
+    }
+
+    setError("");
+    setConnectingManual(true);
+    try {
+      activeProvider.current = null;
+      activeWalletName.current = selectedWallet?.name
+        ? `${selectedWallet.name} · watch-only`
+        : "Watch-only wallet";
+      connectedAddress.current = address;
+      manualChainIdRef.current = manualChainId;
+      restoredManualRef.current = address;
+      onProviderChange?.(null);
+      await refreshConnectionRef.current();
+      setManualAddress("");
+      setView("list");
+    } catch (connectError) {
+      setError(friendlyWalletError(connectError));
+    } finally {
+      setConnectingManual(false);
+    }
+  }
+
   async function switchNetwork(chainId: string) {
     const provider = activeProvider.current;
     const chain = chainDetails[chainId];
@@ -444,6 +543,8 @@ export function WalletConnectModal({
     activeProvider.current = null;
     activeWalletName.current = "";
     connectedAddress.current = "";
+    manualChainIdRef.current = "0x1";
+    restoredManualRef.current = "";
     onProviderChange?.(null);
     setError("");
     publishConnection(null);
@@ -462,7 +563,7 @@ export function WalletConnectModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="wallet-modal-title"
-        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#344149] dark:bg-[#171e23]"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#262626] dark:bg-black"
       >
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#dfe4e7] sm:hidden" />
         <div className="flex items-start justify-between gap-4">
@@ -477,30 +578,35 @@ export function WalletConnectModal({
               {connection ? "Your connected wallet" : "Connect a wallet"}
             </h2>
             <p className="mt-1.5 text-xs leading-5 text-[#77828a] dark:text-[#aebac0]">
-              Connect an installed wallet to view its public address and
-              on-chain native balance.
+              Connect an installed wallet, or pick MetaMask, Trust Wallet or
+              Coinbase Wallet to download it or track a wallet address.
             </p>
           </div>
           <button
             type="button"
             aria-label="Close wallet connection"
             onClick={onClose}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] active:scale-95 dark:bg-[#29343a] dark:text-[#d0d8dc]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] active:scale-95 dark:bg-[#1a1a1a] dark:text-[#d0d8dc]"
           >
             ×
           </button>
         </div>
 
         {connection ? (
-          <div className="mt-5 rounded-2xl border border-[#e5ebed] bg-[#f8fafb] p-4 dark:border-[#334047] dark:bg-[#202930]">
+          <div className="mt-5 rounded-2xl border border-[#e5ebed] bg-[#f8fafb] p-4 dark:border-[#262626] dark:bg-[#0a0a0a]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e5f4ec] text-sm font-bold text-[#16875a]">
                   {connection.walletName.slice(0, 1)}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#303a41] dark:text-[#e9eef0]">
-                    {connection.walletName}
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-[#303a41] dark:text-[#e9eef0]">
+                    <span className="truncate">{connection.walletName}</span>
+                    {connection.manual ? (
+                      <span className="shrink-0 rounded-full bg-[#eef2f5] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#7f8a91] dark:bg-[#1f2a30] dark:text-[#9fb0ba]">
+                        Read-only
+                      </span>
+                    ) : null}
                   </p>
                   <p className="mt-0.5 truncate font-mono text-[11px] text-[#7f8a91]">
                     {connection.address}
@@ -510,20 +616,20 @@ export function WalletConnectModal({
               <button
                 type="button"
                 onClick={copyAddress}
-                className="shrink-0 rounded-lg border border-[#dfe6e9] bg-white px-3 py-2 text-[10px] font-semibold text-[#52616a] transition hover:bg-[#f3f6f7] active:scale-95 dark:border-[#3a474f] dark:bg-[#182126] dark:text-[#d4dde1]"
+                className="shrink-0 rounded-lg border border-[#dfe6e9] bg-white px-3 py-2 text-[10px] font-semibold text-[#52616a] transition hover:bg-[#f3f6f7] active:scale-95 dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#d4dde1]"
               >
                 Copy
               </button>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl bg-white p-3 dark:bg-[#182126]">
+              <div className="rounded-xl bg-white p-3 dark:bg-[#141414]">
                 <p className="text-[10px] text-[#8b969d]">Network</p>
                 <p className="mt-1 truncate text-xs font-semibold text-[#39454c] dark:text-[#e0e6e9]">
                   {connection.chainName}
                 </p>
               </div>
-              <div className="rounded-xl bg-white p-3 dark:bg-[#182126]">
+              <div className="rounded-xl bg-white p-3 dark:bg-[#141414]">
                 <p className="text-[10px] text-[#8b969d]">Native balance</p>
                 <p className="mt-1 truncate text-xs font-semibold tabular-nums text-[#39454c] dark:text-[#e0e6e9]">
                   {loadingBalance
@@ -534,15 +640,24 @@ export function WalletConnectModal({
             </div>
 
             <label className="mt-3 block text-[10px] font-semibold text-[#758189]">
-              Switch network
+              {connection.manual ? "Network" : "Switch network"}
               <select
                 value={
                   chainDetails[connection.chainId.toLowerCase()]
                     ? connection.chainId.toLowerCase()
                     : ""
                 }
-                onChange={(event) => void switchNetwork(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 text-xs font-semibold text-[#3e4a51] outline-none transition focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#182126] dark:text-[#e0e6e9]"
+                onChange={(event) => {
+                  if (connection.manual) {
+                    const nextChain = event.target.value;
+                    manualChainIdRef.current = nextChain;
+                    setManualChainId(nextChain);
+                    void refreshConnection();
+                    return;
+                  }
+                  void switchNetwork(event.target.value);
+                }}
+                className="mt-1.5 h-10 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 text-xs font-semibold text-[#3e4a51] outline-none transition focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#e0e6e9]"
               >
                 {!chainDetails[connection.chainId.toLowerCase()] ? (
                   <option value="">Unsupported network</option>
@@ -572,6 +687,98 @@ export function WalletConnectModal({
               </button>
             </div>
           </div>
+        ) : view === "install" && selectedWallet ? (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setView("list");
+                setError("");
+              }}
+              className="mt-5 text-[11px] font-semibold text-[#075b9d] hover:underline"
+            >
+              ← Back to wallets
+            </button>
+
+            <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[#e7ecee] bg-[#f8fafb] p-3.5 dark:border-[#262626] dark:bg-[#0a0a0a]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e9f3f9] text-sm font-bold text-[#075b9d] dark:bg-[#203746] dark:text-[#9fd0ef]">
+                {selectedWallet.name.slice(0, 1)}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-[#344149] dark:text-[#edf1f3]">
+                  {selectedWallet.name}
+                </p>
+                <p className="mt-0.5 text-[10px] text-[#929da4]">
+                  Download the app, or track an address instead
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={selectedWallet.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#075b9d] text-sm font-semibold text-white transition hover:bg-[#064c82] active:scale-[.99]"
+            >
+              Download {selectedWallet.name}
+            </a>
+
+            <div className="my-4 flex items-center gap-3">
+              <span className="h-px flex-1 bg-[#e7ecee] dark:bg-[#262626]" />
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-[#98a1a7]">
+                or
+              </span>
+              <span className="h-px flex-1 bg-[#e7ecee] dark:bg-[#262626]" />
+            </div>
+
+            <label className="block text-[10px] font-semibold text-[#758189]">
+              Wallet address
+              <input
+                value={manualAddress}
+                onChange={(event) => setManualAddress(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") void connectManualAddress();
+                }}
+                placeholder="0x0000000000000000000000000000000000000000"
+                spellCheck={false}
+                autoComplete="off"
+                autoCapitalize="off"
+                className="mt-1.5 h-12 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 font-mono text-xs text-[#303a41] outline-none transition focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#edf1f3]"
+              />
+            </label>
+
+            <label className="mt-3 block text-[10px] font-semibold text-[#758189]">
+              Network
+              <select
+                value={manualChainId}
+                onChange={(event) => {
+                  setManualChainId(event.target.value);
+                  manualChainIdRef.current = event.target.value;
+                }}
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#e1e7e9] bg-white px-3 text-xs font-semibold text-[#3e4a51] outline-none transition focus:border-[#7fb3ce] dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#e0e6e9]"
+              >
+                {Object.entries(chainDetails).map(([chainId, chain]) => (
+                  <option key={chainId} value={chainId}>
+                    {chain.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              disabled={connectingManual}
+              onClick={() => void connectManualAddress()}
+              className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#cfe0ea] bg-white px-4 text-sm font-semibold text-[#075b9d] transition hover:bg-[#f2f8fb] active:scale-[.99] disabled:cursor-wait disabled:opacity-60 dark:border-[#2f4450] dark:bg-[#0f1a20] dark:text-[#9fd0ef]"
+            >
+              {connectingManual ? "Connecting…" : "Connect this address"}
+            </button>
+
+            <p className="mt-2 text-center text-[10px] leading-5 text-[#98a1a7]">
+              Read-only: you can view this address, but sending and swapping
+              still require a wallet app.
+            </p>
+          </>
         ) : (
           <>
             <div className="mt-5 space-y-2">
@@ -581,7 +788,7 @@ export function WalletConnectModal({
                   type="button"
                   disabled={Boolean(connecting)}
                   onClick={() => void connectWallet(wallet)}
-                  className="flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#e7ecee] bg-white px-3.5 text-left transition hover:border-[#b8d1df] hover:bg-[#f8fbfc] active:scale-[.99] disabled:cursor-wait disabled:opacity-60 dark:border-[#344149] dark:bg-[#1b2429] dark:hover:bg-[#222e34]"
+                  className="flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#e7ecee] bg-white px-3.5 text-left transition hover:border-[#b8d1df] hover:bg-[#f8fbfc] active:scale-[.99] disabled:cursor-wait disabled:opacity-60 dark:border-[#262626] dark:bg-[#141414] dark:hover:bg-[#1a1a1a]"
                 >
                   {wallet.info.icon ? (
                     <Image
@@ -613,28 +820,32 @@ export function WalletConnectModal({
             </div>
 
             {wallets.length === 0 ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-[#dce4e7] bg-[#f8fafb] px-4 py-5 text-center dark:border-[#344149] dark:bg-[#202930]">
+              <div className="mt-5 rounded-2xl border border-dashed border-[#dce4e7] bg-[#f8fafb] px-4 py-5 text-center dark:border-[#262626] dark:bg-[#0a0a0a]">
                 <p className="text-sm font-semibold text-[#48555d] dark:text-[#e0e6e9]">
                   No browser wallet detected
                 </p>
                 <p className="mt-1.5 text-xs leading-5 text-[#829098]">
-                  Install a wallet extension, or open this page in your wallet
-                  app’s built-in browser.
+                  No extension detected. Pick a wallet below to download it, or
+                  enter your wallet address to track it here.
                 </p>
               </div>
             ) : null}
 
             <div className="mt-4 grid grid-cols-3 gap-2">
               {walletInstallLinks.map((wallet) => (
-                <a
+                <button
                   key={wallet.name}
-                  href={wallet.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl bg-[#f2f5f6] px-2 py-2.5 text-center text-[10px] font-semibold text-[#627078] transition hover:bg-[#e9eef0] active:scale-[.98] dark:bg-[#263138] dark:text-[#c8d1d6]"
+                  type="button"
+                  onClick={() => {
+                    setSelectedWallet(wallet);
+                    setManualAddress("");
+                    setError("");
+                    setView("install");
+                  }}
+                  className="rounded-xl bg-[#f2f5f6] px-2 py-2.5 text-center text-[10px] font-semibold text-[#627078] transition hover:bg-[#e9eef0] active:scale-[.98] dark:bg-[#1a1a1a] dark:text-[#c8d1d6]"
                 >
                   Get {wallet.name}
-                </a>
+                </button>
               ))}
             </div>
           </>
@@ -650,7 +861,7 @@ export function WalletConnectModal({
         ) : null}
 
         <p className="mt-4 text-center text-[10px] leading-5 text-[#98a1a7]">
-          QuiloxLedger never asks for your recovery phrase or private key.
+          QuiloxWallet never asks for your recovery phrase or private key.
           Disconnecting here does not revoke access in your wallet settings.
         </p>
       </section>

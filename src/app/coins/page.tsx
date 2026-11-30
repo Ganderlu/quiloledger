@@ -485,7 +485,7 @@ export default function CoinsPage() {
 
   if (checkingAuth || !user) {
     return (
-      <div className="grid min-h-[70vh] place-items-center bg-[#f7f8fa] px-4 dark:bg-[#101619]">
+      <div className="grid min-h-[70vh] place-items-center bg-[#f7f8fa] px-4 dark:bg-black">
         <p className="text-sm text-[#7b858d]">Loading your coin directory…</p>
       </div>
     );
@@ -499,14 +499,14 @@ export default function CoinsPage() {
     : "";
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="All Coins" />
 
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10">
-        <section className="overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.035)] dark:border-[#293238] dark:bg-[#171e23]">
-          <div className="border-b border-[#edf0f2] p-4 sm:p-5 dark:border-[#293238]">
+        <section className="overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.035)] dark:border-[#1a1a1a] dark:bg-black">
+          <div className="border-b border-[#edf0f2] p-4 sm:p-5 dark:border-[#1a1a1a]">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-xl border border-[#e6eaed] bg-[#fafbfc] px-3.5 transition focus-within:border-[#9dbed3] sm:max-w-[440px] dark:border-[#364149] dark:bg-[#202930]">
+              <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-xl border border-[#e6eaed] bg-[#fafbfc] px-3.5 transition focus-within:border-[#9dbed3] sm:max-w-[440px] dark:border-[#262626] dark:bg-[#0a0a0a]">
                 <span className="text-[#7c858d]">
                   <SearchIcon />
                 </span>
@@ -530,7 +530,7 @@ export default function CoinsPage() {
                 ) : null}
               </label>
 
-              <label className="flex h-11 items-center gap-2 rounded-xl border border-[#e6eaed] bg-white px-3 text-xs font-medium text-[#67717a] dark:border-[#364149] dark:bg-[#171e23] dark:text-[#d0d9de]">
+              <label className="flex h-11 items-center gap-2 rounded-xl border border-[#e6eaed] bg-white px-3 text-xs font-medium text-[#67717a] dark:border-[#262626] dark:bg-black dark:text-[#d0d9de]">
                 <span className="hidden sm:inline">Sort</span>
                 <select
                   aria-label="Sort coins"
@@ -557,14 +557,14 @@ export default function CoinsPage() {
                 className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition active:scale-[.98] ${
                   watchlistOnly
                     ? "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300"
-                    : "border-[#e6eaed] bg-white text-[#67717a] hover:bg-[#f8f9fa] dark:border-[#364149] dark:bg-[#171e23] dark:text-[#d0d9de]"
+                    : "border-[#e6eaed] bg-white text-[#67717a] hover:bg-[#f8f9fa] dark:border-[#262626] dark:bg-black dark:text-[#d0d9de]"
                 }`}
               >
                 <StarIcon filled={watchlistOnly} />
                 <span>Watchlist</span>
               </button>
 
-              <div className="flex items-center gap-1 rounded-xl bg-[#eef1f3] p-1 dark:bg-[#1b2227]">
+              <div className="flex items-center gap-1 rounded-xl bg-[#eef1f3] p-1 dark:bg-[#141414]">
                 <button
                   type="button"
                   aria-label="Grid view"
@@ -602,7 +602,7 @@ export default function CoinsPage() {
                     className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold transition active:scale-[.97] sm:text-xs ${
                       selected
                         ? "bg-[#0b5f9e] text-white shadow-sm"
-                        : "bg-[#f2f4f5] text-[#69737c] hover:bg-[#e9eef1] dark:bg-[#232d33] dark:text-[#c7d0d5] dark:hover:bg-[#2b373e]"
+                        : "bg-[#f2f4f5] text-[#69737c] hover:bg-[#e9eef1] dark:bg-[#141414] dark:text-[#c7d0d5] dark:hover:bg-[#1a1a1a]"
                     }`}
                   >
                     {item}
@@ -633,7 +633,7 @@ export default function CoinsPage() {
 
           {view === "list" ? (
             <>
-              <div className="hidden grid-cols-[56px_minmax(220px,1fr)_minmax(120px,.7fr)_110px_minmax(120px,.7fr)_44px] items-center gap-3 border-y border-[#eff1f3] bg-[#fafbfc] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#969da4] md:grid dark:border-[#293238] dark:bg-[#202930]">
+              <div className="hidden grid-cols-[56px_minmax(220px,1fr)_minmax(120px,.7fr)_110px_minmax(120px,.7fr)_44px] items-center gap-3 border-y border-[#eff1f3] bg-[#fafbfc] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#969da4] md:grid dark:border-[#1a1a1a] dark:bg-[#0a0a0a]">
                 <span>Rank</span>
                 <span>Asset</span>
                 <span className="text-right">Price</span>
@@ -642,7 +642,7 @@ export default function CoinsPage() {
                 <span className="sr-only">Watchlist</span>
               </div>
 
-              <div className="divide-y divide-[#f0f2f3] dark:divide-[#293238]">
+              <div className="divide-y divide-[#f0f2f3] dark:divide-[#1a1a1a]">
                 {filteredCoins.map((coin, index) => {
                   const change = coin.price_change_percentage_24h;
                   const positive = (change ?? 0) >= 0;
@@ -677,7 +677,7 @@ export default function CoinsPage() {
                           </span>
                           <span className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wide text-[#929aa1]">
                             {coin.symbol}
-                            <span className="rounded-md bg-[#f1f3f5] px-1.5 py-0.5 text-[9px] font-semibold capitalize text-[#7c858d] dark:bg-[#29343a] dark:text-[#bac4ca]">
+                            <span className="rounded-md bg-[#f1f3f5] px-1.5 py-0.5 text-[9px] font-semibold capitalize text-[#7c858d] dark:bg-[#1a1a1a] dark:text-[#bac4ca]">
                               {coinCategory}
                             </span>
                           </span>
@@ -761,7 +761,7 @@ export default function CoinsPage() {
                 ) : null}
                 {!loading && !error && filteredCoins.length === 0 ? (
                   <div className="px-4 py-14 text-center">
-                    <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#222c32]">
+                    <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#141414]">
                       <SearchIcon />
                     </div>
                     <p className="mt-3 text-sm font-semibold text-[#4d565e] dark:text-[#e2e7ea]">
@@ -794,7 +794,7 @@ export default function CoinsPage() {
                     key={coin.id}
                     href={`/coin/${encodeURIComponent(coin.id)}`}
                     aria-label={`Open ${coin.name} details`}
-                    className="group relative flex flex-col rounded-2xl border border-[#e9ecef] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#cfd8de] hover:shadow-[0_10px_24px_rgba(25,36,50,0.06)] dark:border-[#293238] dark:bg-[#171e23] dark:hover:border-[#3a4750]"
+                    className="group relative flex flex-col rounded-2xl border border-[#e9ecef] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#cfd8de] hover:shadow-[0_10px_24px_rgba(25,36,50,0.06)] dark:border-[#1a1a1a] dark:bg-black dark:hover:border-[#3a4750]"
                   >
                     <button
                       type="button"
@@ -856,8 +856,8 @@ export default function CoinsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-[#eef1f3] pt-3 dark:border-[#293238]">
-                      <span className="rounded-md bg-[#f1f3f5] px-2 py-0.5 text-[9px] font-semibold capitalize text-[#7c858d] dark:bg-[#29343a] dark:text-[#bac4ca]">
+                    <div className="mt-3 flex items-center justify-between border-t border-[#eef1f3] pt-3 dark:border-[#1a1a1a]">
+                      <span className="rounded-md bg-[#f1f3f5] px-2 py-0.5 text-[9px] font-semibold capitalize text-[#7c858d] dark:bg-[#1a1a1a] dark:text-[#bac4ca]">
                         {coinCategory}
                       </span>
                       <span className="text-[10px] font-medium text-[#929aa1]">
@@ -892,7 +892,7 @@ export default function CoinsPage() {
               ) : null}
               {!loading && !error && filteredCoins.length === 0 ? (
                 <div className="col-span-full py-14 text-center">
-                  <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#222c32]">
+                  <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1f4f6] text-[#79858d] dark:bg-[#141414]">
                     <SearchIcon />
                   </div>
                   <p className="mt-3 text-sm font-semibold text-[#4d565e] dark:text-[#e2e7ea]">
@@ -914,7 +914,7 @@ export default function CoinsPage() {
             </div>
           )}
 
-          <div className="border-t border-[#eff1f3] bg-[#fafbfc] px-4 py-3 text-[10px] leading-5 text-[#89929a] sm:px-5 dark:border-[#293238] dark:bg-[#202930] dark:text-[#b6c0c6]">
+          <div className="border-t border-[#eff1f3] bg-[#fafbfc] px-4 py-3 text-[10px] leading-5 text-[#89929a] sm:px-5 dark:border-[#1a1a1a] dark:bg-[#0a0a0a] dark:text-[#b6c0c6]">
             Prices, rankings, and 24-hour changes are provided by CoinGecko and
             may be delayed. Asset categories are grouped for convenience and are
             not financial advice.

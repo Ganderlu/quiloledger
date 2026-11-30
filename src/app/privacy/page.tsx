@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-600 sm:text-base dark:text-zinc-300">
-              This policy explains what information QuiloxLedger collects, how
+              This policy explains what information QuiloxWallet collects, how
               we use it, and the choices you have.
             </p>
             <p className="mt-5 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -84,10 +84,10 @@ export default function PrivacyPolicyPage() {
               <div className="space-y-4">
                 <SectionHeading id="overview" title="1. Overview" />
                 <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">
-                  QuiloxLedger provides a digital wallet interface that helps
+                  QuiloxWallet provides a digital wallet interface that helps
                   you view balances, explore digital assets, and preview wallet
                   actions. This Privacy Policy explains what information we
-                  collect when you use the QuiloxLedger website and wallet, how
+                  collect when you use the QuiloxWallet website and wallet, how
                   we use it, and the choices available to you.
                 </p>
                 <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">
@@ -252,7 +252,7 @@ export default function PrivacyPolicyPage() {
               <div className="space-y-4">
                 <SectionHeading id="children" title="9. Children's privacy" />
                 <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">
-                  QuiloxLedger is not intended for children. We do not knowingly
+                  QuiloxWallet is not intended for children. We do not knowingly
                   collect personal information from anyone under the age
                   required by their local law. If you believe a child has
                   provided us with information, please contact us so we can

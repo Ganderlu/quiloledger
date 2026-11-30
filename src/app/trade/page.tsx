@@ -830,7 +830,7 @@ export default function TradePage() {
 
   if (checkingAuth || !user) {
     return (
-      <div className="grid min-h-[70vh] flex-1 place-items-center bg-[#f7f8fa] px-4 dark:bg-[#101619]">
+      <div className="grid min-h-[70vh] flex-1 place-items-center bg-[#f7f8fa] px-4 dark:bg-black">
         <p className="text-sm text-[#7b858d]">Loading your trading desk…</p>
       </div>
     );
@@ -853,8 +853,8 @@ export default function TradePage() {
   );
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-[#101619] dark:text-[#e9eef0]">
-      <WalletPageHeader active="Swap" />
+    <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
+      <WalletPageHeader active="Trade" />
 
       <main className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-6 sm:pb-12 sm:pt-9 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -874,7 +874,7 @@ export default function TradePage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex h-10 items-center gap-2 rounded-xl border border-[#e4e9ed] bg-white px-3 text-xs font-semibold text-[#53606a] dark:border-[#293238] dark:bg-[#171e23] dark:text-[#d4dde1]">
+            <label className="flex h-10 items-center gap-2 rounded-xl border border-[#e4e9ed] bg-white px-3 text-xs font-semibold text-[#53606a] dark:border-[#1a1a1a] dark:bg-black dark:text-[#d4dde1]">
               Network
               <select
                 aria-label="Trade network"
@@ -904,8 +904,8 @@ export default function TradePage() {
         </div>
 
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(310px,.9fr)]">
-          <section className="overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.04)] dark:border-[#293238] dark:bg-[#171e23]">
-            <div className="flex items-center justify-between gap-3 border-b border-[#edf0f2] px-4 py-4 sm:px-6 dark:border-[#293238]">
+          <section className="overflow-hidden rounded-2xl border border-[#e9ecef] bg-white shadow-[0_8px_24px_rgba(25,36,50,0.04)] dark:border-[#1a1a1a] dark:bg-black">
+            <div className="flex items-center justify-between gap-3 border-b border-[#edf0f2] px-4 py-4 sm:px-6 dark:border-[#1a1a1a]">
               <div>
                 <h2 className="text-sm font-bold text-[#30363d] sm:text-base dark:text-[#edf1f3]">
                   Swap
@@ -914,14 +914,14 @@ export default function TradePage() {
                   Single-network Uniswap route
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e4e9e7] bg-[#fbfdfc] px-3 py-2 text-[10px] font-semibold text-[#68736d] dark:border-[#293238] dark:bg-[#202930] dark:text-[#c7d0d5]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e4e9e7] bg-[#fbfdfc] px-3 py-2 text-[10px] font-semibold text-[#68736d] dark:border-[#1a1a1a] dark:bg-[#0a0a0a] dark:text-[#c7d0d5]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#20a95a]" />
                 {selectedChain.name}
               </span>
             </div>
 
             <div className="p-4 sm:p-6">
-              <div className="rounded-2xl border border-[#e7ecef] bg-[#f8fafb] p-4 sm:p-5 dark:border-[#364149] dark:bg-[#202930]">
+              <div className="rounded-2xl border border-[#e7ecef] bg-[#f8fafb] p-4 sm:p-5 dark:border-[#262626] dark:bg-[#0a0a0a]">
                 <div className="flex items-center justify-between gap-3">
                   <label
                     htmlFor="trade-amount"
@@ -955,7 +955,7 @@ export default function TradePage() {
                     placeholder="0.00"
                     className="min-w-0 flex-1 bg-transparent text-2xl font-semibold tracking-tight text-[#252b31] outline-none placeholder:text-[#c1c6ca] sm:text-[34px] dark:text-[#eef2f4]"
                   />
-                  <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#e1e6e9] bg-white py-1 pl-1.5 pr-3 shadow-sm dark:border-[#3a474f] dark:bg-[#182126]">
+                  <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#e1e6e9] bg-white py-1 pl-1.5 pr-3 shadow-sm dark:border-[#3a474f] dark:bg-[#141414]">
                     <TokenMark token={fromToken} />
                     <select
                       aria-label="Token to trade from"
@@ -984,7 +984,7 @@ export default function TradePage() {
                     setFromSymbol(toToken.symbol);
                     setToSymbol(fromToken.symbol);
                   }}
-                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#e5eaed] bg-white text-[#52616a] shadow-sm transition hover:border-[#b8d1df] hover:text-[#075b9d] active:scale-95 dark:border-[#3a474f] dark:bg-[#182126] dark:text-[#d4dde1]"
+                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#e5eaed] bg-white text-[#52616a] shadow-sm transition hover:border-[#b8d1df] hover:text-[#075b9d] active:scale-95 dark:border-[#3a474f] dark:bg-[#141414] dark:text-[#d4dde1]"
                 >
                   <svg
                     aria-hidden="true"
@@ -1001,7 +1001,7 @@ export default function TradePage() {
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-[#e7ecef] bg-[#f8fafb] p-4 sm:p-5 dark:border-[#364149] dark:bg-[#202930]">
+              <div className="rounded-2xl border border-[#e7ecef] bg-[#f8fafb] p-4 sm:p-5 dark:border-[#262626] dark:bg-[#0a0a0a]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-[#7c858e] dark:text-[#aebac0]">
                     You receive
@@ -1017,7 +1017,7 @@ export default function TradePage() {
                   >
                     {quoteOutput || "0.00"}
                   </p>
-                  <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#e1e6e9] bg-white py-1 pl-1.5 pr-3 shadow-sm dark:border-[#3a474f] dark:bg-[#182126]">
+                  <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#e1e6e9] bg-white py-1 pl-1.5 pr-3 shadow-sm dark:border-[#3a474f] dark:bg-[#141414]">
                     <TokenMark token={toToken} />
                     <select
                       aria-label="Token to trade to"
@@ -1042,7 +1042,7 @@ export default function TradePage() {
                 </p>
               </div>
 
-              <div className="mt-4 rounded-xl border border-[#edf0f2] bg-white px-3.5 py-3 dark:border-[#344149] dark:bg-[#182126]">
+              <div className="mt-4 rounded-xl border border-[#edf0f2] bg-white px-3.5 py-3 dark:border-[#262626] dark:bg-[#141414]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-medium text-[#7c858e] dark:text-[#aebac0]">
                     Slippage tolerance
@@ -1153,7 +1153,7 @@ export default function TradePage() {
           </section>
 
           <div className="space-y-5">
-            <section className="rounded-2xl border border-[#e9ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-5 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="rounded-2xl border border-[#e9ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-5 dark:border-[#1a1a1a] dark:bg-black">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-[#30363d] dark:text-[#edf1f3]">
@@ -1223,13 +1223,13 @@ export default function TradePage() {
                   </dd>
                 </div>
               </dl>
-              <p className="mt-4 rounded-xl bg-[#f6f8f9] px-3 py-2.5 text-[10px] leading-5 text-[#89929a] dark:bg-[#202930] dark:text-[#b6c0c6]">
+              <p className="mt-4 rounded-xl bg-[#f6f8f9] px-3 py-2.5 text-[10px] leading-5 text-[#89929a] dark:bg-[#0a0a0a] dark:text-[#b6c0c6]">
                 Token approval and swap transactions are submitted only after
                 you review them in your wallet.
               </p>
             </section>
 
-            <section className="rounded-2xl border border-[#e9ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-5 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="rounded-2xl border border-[#e9ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-5 dark:border-[#1a1a1a] dark:bg-black">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-[#30363d] dark:text-[#edf1f3]">
@@ -1239,7 +1239,7 @@ export default function TradePage() {
                     Saved to your account
                   </p>
                 </div>
-                <span className="rounded-full bg-[#f1f4f5] px-2 py-1 text-[10px] font-semibold text-[#737e85] dark:bg-[#263138] dark:text-[#c8d1d6]">
+                <span className="rounded-full bg-[#f1f4f5] px-2 py-1 text-[10px] font-semibold text-[#737e85] dark:bg-[#1a1a1a] dark:text-[#c8d1d6]">
                   {historyLoading ? "…" : history.length}
                 </span>
               </div>
@@ -1252,11 +1252,11 @@ export default function TradePage() {
                 </p>
               ) : null}
               {historyLoading ? (
-                <p className="mt-3 rounded-xl bg-[#f8fafb] px-3 py-4 text-xs leading-5 text-[#89929a] dark:bg-[#202930] dark:text-[#b6c0c6]">
+                <p className="mt-3 rounded-xl bg-[#f8fafb] px-3 py-4 text-xs leading-5 text-[#89929a] dark:bg-[#0a0a0a] dark:text-[#b6c0c6]">
                   Loading your saved swaps…
                 </p>
               ) : history.length ? (
-                <div className="mt-3 divide-y divide-[#eff1f3] dark:divide-[#293238]">
+                <div className="mt-3 divide-y divide-[#eff1f3] dark:divide-[#1a1a1a]">
                   {history.slice(0, 4).map((item) => (
                     <div
                       key={item.hash}
@@ -1285,7 +1285,7 @@ export default function TradePage() {
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 rounded-xl bg-[#f8fafb] px-3 py-4 text-xs leading-5 text-[#89929a] dark:bg-[#202930] dark:text-[#b6c0c6]">
+                <p className="mt-3 rounded-xl bg-[#f8fafb] px-3 py-4 text-xs leading-5 text-[#89929a] dark:bg-[#0a0a0a] dark:text-[#b6c0c6]">
                   Completed wallet-confirmed swaps will appear here.
                 </p>
               )}
@@ -1294,7 +1294,7 @@ export default function TradePage() {
         </div>
 
         <p className="mt-5 px-1 text-[10px] leading-5 text-[#89929a] dark:text-[#b6c0c6]">
-          QuiloxLedger does not custody funds or guarantee execution. Token
+          QuiloxWallet does not custody funds or guarantee execution. Token
           approvals grant spending permission, and on-chain transactions may be
           irreversible. Always verify the token, network, amount, and wallet
           prompt before signing.
@@ -1314,7 +1314,7 @@ export default function TradePage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="trade-review-title"
-            className="w-full max-w-md rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#344149] dark:bg-[#171e23]"
+            className="w-full max-w-md rounded-t-[26px] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[26px] sm:p-7 dark:border-[#262626] dark:bg-black"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -1333,13 +1333,13 @@ export default function TradePage() {
                 aria-label="Close trade review"
                 disabled={Boolean(stage)}
                 onClick={() => setReviewOpen(false)}
-                className="grid h-9 w-9 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] disabled:opacity-40 dark:bg-[#29343a] dark:text-[#d0d8dc]"
+                className="grid h-9 w-9 place-items-center rounded-full bg-[#f1f4f5] text-lg text-[#68737b] transition hover:bg-[#e7ecee] disabled:opacity-40 dark:bg-[#1a1a1a] dark:text-[#d0d8dc]"
               >
                 ×
               </button>
             </div>
 
-            <div className="mt-5 rounded-2xl bg-[#f6f8f9] p-4 dark:bg-[#202930]">
+            <div className="mt-5 rounded-2xl bg-[#f6f8f9] p-4 dark:bg-[#0a0a0a]">
               <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#8b949c]">
                 You pay
               </p>
@@ -1391,7 +1391,7 @@ export default function TradePage() {
               {stage ? "Waiting for your wallet…" : "Continue to wallet"}
             </button>
             <p className="mt-3 text-center text-[10px] leading-5 text-[#98a1a7]">
-              QuiloxLedger never receives your private key or recovery phrase.
+              QuiloxWallet never receives your private key or recovery phrase.
             </p>
           </section>
         </div>

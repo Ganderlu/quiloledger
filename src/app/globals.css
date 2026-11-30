@@ -16,7 +16,7 @@
 }
 
 .dark {
-  --background: #0a0a0a;
+  --background: #000000;
   --foreground: #ededed;
   color-scheme: dark;
 }
@@ -37,20 +37,46 @@ html {
 .dark .qlx-wallet-app section,
 .dark .qlx-wallet-app nav,
 .dark .qlx-wallet-app [class~="bg-white"] {
-  background-color: #171e23 !important;
-  border-color: #293238;
+  background-color: #000000 !important;
+  border-color: #1a1a1a;
 }
 
-.dark .qlx-wallet-app [class~="bg-[#f0f0f0]"],
-.dark .qlx-wallet-app [class~="bg-[#f2f5f7]"],
-.dark .qlx-wallet-app [class~="bg-[#f3f5f6]"],
-.dark .qlx-wallet-app [class~="bg-[#f4f6f7]"],
-.dark .qlx-wallet-app [class~="bg-[#f6f8fa]"],
-.dark .qlx-wallet-app [class~="bg-[#f7f7f7]"],
-.dark .qlx-wallet-app [class~="bg-[#f7f8fa]"],
-.dark .qlx-wallet-app [class~="bg-[#f7f9fa]"],
-.dark .qlx-wallet-app [class~="bg-[#fafbfc]"] {
-  background-color: #202930 !important;
+@media (min-width: 1024px) {
+  .qlx-wallet-app {
+    padding-left: 248px;
+  }
+
+  .qlx-wallet-app > header {
+    margin-left: -248px;
+    width: calc(100% + 248px);
+  }
+}
+
+/* Keep pale neutral surfaces dark across wallet, marketing, and admin pages. */
+.dark [class*="bg-[#f"],
+.dark [class~="bg-gray-50"],
+.dark [class~="bg-gray-100"],
+.dark [class~="bg-slate-50"],
+.dark [class~="bg-slate-50/70"],
+.dark [class~="bg-slate-100"],
+.dark [class~="bg-zinc-50"],
+.dark [class~="bg-zinc-50/70"],
+.dark [class~="bg-zinc-100"] {
+  background-color: #0a0a0a !important;
+}
+
+.dark [class*="hover:bg-[#f"]:hover,
+.dark [class~="hover:bg-gray-50"]:hover,
+.dark [class~="hover:bg-gray-100"]:hover,
+.dark [class~="hover:bg-slate-50"]:hover,
+.dark [class~="hover:bg-slate-100"]:hover,
+.dark [class~="hover:bg-zinc-50"]:hover,
+.dark [class~="hover:bg-zinc-100"]:hover {
+  background-color: #141414 !important;
+}
+
+.dark [class*="border-[#e"] {
+  border-color: #1a1a1a !important;
 }
 
 .dark .qlx-wallet-app [class*="text-[#111"],
@@ -103,13 +129,13 @@ html {
 
 .dark .qlx-admin [class~="bg-white"],
 .dark .qlx-admin [class~="bg-white/90"] {
-  background-color: rgba(23, 30, 35, 0.94) !important;
+  background-color: rgba(0, 0, 0, 0.94) !important;
 }
 
 .dark .qlx-admin [class~="bg-slate-50"],
 .dark .qlx-admin [class~="bg-slate-50/70"],
 .dark .qlx-admin [class~="bg-slate-100"] {
-  background-color: #202930 !important;
+  background-color: #0a0a0a !important;
 }
 
 .dark .qlx-admin [class~="bg-[#eaf3f8]"],
@@ -138,7 +164,7 @@ html {
 .dark .qlx-admin [class~="border-slate-200"],
 .dark .qlx-admin [class~="border-slate-200/80"],
 .dark .qlx-admin [class~="border-slate-100"] {
-  border-color: #293238 !important;
+  border-color: #1a1a1a !important;
 }
 
 .dark .qlx-admin [class~="border-blue-200"] {
@@ -158,7 +184,7 @@ html {
 }
 
 .dark .qlx-admin [class~="divide-slate-100"] > :not([hidden]) ~ :not([hidden]) {
-  border-color: #293238 !important;
+  border-color: #1a1a1a !important;
 }
 
 .dark .qlx-admin [class~="text-[#172334]"],
@@ -215,7 +241,7 @@ html {
 
 .dark .qlx-admin [class~="hover:bg-slate-50"]:hover,
 .dark .qlx-admin [class~="hover:bg-slate-100"]:hover {
-  background-color: #232c34 !important;
+  background-color: #1a1a1a !important;
 }
 
 .dark .qlx-admin [class~="hover:bg-emerald-50"]:hover {
@@ -231,7 +257,7 @@ html {
 }
 
 .dark .qlx-admin [class~="focus:bg-white"]:focus {
-  background-color: #202930 !important;
+  background-color: #0a0a0a !important;
 }
 
 /* Landing hero: one continuous night-view image covering the navbar + hero. */

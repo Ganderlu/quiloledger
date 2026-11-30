@@ -592,7 +592,7 @@ export default function AdminPage() {
               Admin sign-in
             </h1>
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              Use your QuiloxLedger administrator credentials to open the admin
+              Use your QuiloxWallet administrator credentials to open the admin
               console.
             </p>
           </div>
@@ -672,7 +672,7 @@ export default function AdminPage() {
             <AdminIcon name="shield" className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold tracking-wide">QuiloxLedger</p>
+            <p className="text-sm font-bold tracking-wide">QuiloxWallet</p>
             <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[.17em] text-slate-400">
               Admin console
             </p>
@@ -743,7 +743,7 @@ export default function AdminPage() {
                   <AdminIcon name="shield" className="h-4 w-4" />
                 </span>
                 <span className="text-xs font-bold text-slate-900">
-                  QuiloxLedger Admin
+                  QuiloxWallet Admin
                 </span>
               </div>
               <p className="hidden text-[10px] font-bold uppercase tracking-[.15em] text-[#16875a] md:block">

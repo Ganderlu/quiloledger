@@ -195,7 +195,7 @@ export default function ContactPage() {
               Contact us
             </span>
             <h1 className="mt-5 text-pretty text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl dark:text-white">
-              Talk to the QuiloxLedger team
+              Talk to the QuiloxWallet team
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-600 sm:text-base dark:text-zinc-300">
               Send us a message and we will point you in the right direction.
@@ -448,7 +448,7 @@ export default function ContactPage() {
                 Stay safe
               </h3>
               <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                QuiloxLedger will never ask for your password, recovery phrase,
+                QuiloxWallet will never ask for your password, recovery phrase,
                 or private keys.
               </p>
             </div>

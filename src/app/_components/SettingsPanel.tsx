@@ -293,7 +293,7 @@ function AccountSecurity({
           onClick={() => openForm("email")}
           className={rowClass}
         >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#515d67] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#515d67] dark:bg-[#141414] dark:text-[#c6d0d6]">
             <SettingsIcon name="mail" />
           </span>
           <span className="min-w-0 flex-1">
@@ -311,7 +311,7 @@ function AccountSecurity({
         {open === "email" ? (
           <form
             onSubmit={submitEmail}
-            className="space-y-3 rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#202930] sm:p-4"
+            className="space-y-3 rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#0a0a0a] sm:p-4"
           >
             <p className="text-xs leading-5 text-[#737d85] dark:text-[#b2bdc3]">
               We’ll send a verification link to your new address. Your account
@@ -325,7 +325,7 @@ function AccountSecurity({
                 required
                 value={newEmail}
                 onChange={(event) => setNewEmail(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#3a464e] dark:bg-[#171e23] dark:text-[#e8edef]"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-black dark:text-[#e8edef]"
               />
             </label>
             <label className="block text-xs font-medium text-[#59636c]">
@@ -336,7 +336,7 @@ function AccountSecurity({
                 required
                 value={currentPassword}
                 onChange={(event) => setCurrentPassword(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#3a464e] dark:bg-[#171e23] dark:text-[#e8edef]"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-black dark:text-[#e8edef]"
               />
             </label>
             {error ? (
@@ -363,7 +363,7 @@ function AccountSecurity({
           onClick={() => openForm("password")}
           className={rowClass}
         >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#515d67] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#515d67] dark:bg-[#141414] dark:text-[#c6d0d6]">
             <SettingsIcon name="lock" />
           </span>
           <span className="min-w-0 flex-1">
@@ -381,7 +381,7 @@ function AccountSecurity({
         {open === "password" ? (
           <form
             onSubmit={submitPassword}
-            className="space-y-3 rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#202930] sm:p-4"
+            className="space-y-3 rounded-xl bg-[#f7f9fa] p-3 dark:bg-[#0a0a0a] sm:p-4"
           >
             <label className="block text-xs font-medium text-[#59636c]">
               Current password
@@ -391,7 +391,7 @@ function AccountSecurity({
                 required
                 value={currentPassword}
                 onChange={(event) => setCurrentPassword(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#3a464e] dark:bg-[#171e23] dark:text-[#e8edef]"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-black dark:text-[#e8edef]"
               />
             </label>
             <label className="block text-xs font-medium text-[#59636c]">
@@ -403,7 +403,7 @@ function AccountSecurity({
                 required
                 value={newPassword}
                 onChange={(event) => setNewPassword(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#3a464e] dark:bg-[#171e23] dark:text-[#e8edef]"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-black dark:text-[#e8edef]"
               />
             </label>
             <label className="block text-xs font-medium text-[#59636c]">
@@ -415,7 +415,7 @@ function AccountSecurity({
                 required
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#3a464e] dark:bg-[#171e23] dark:text-[#e8edef]"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe4e8] bg-white px-3 text-sm text-[#343b42] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-black dark:text-[#e8edef]"
               />
             </label>
             {error ? (
@@ -456,7 +456,7 @@ function SwitchRow({
 }) {
   return (
     <div className="flex min-h-[54px] items-center gap-3 py-2">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
         <SettingsIcon name={icon} />
       </span>
       <span className="min-w-0 flex-1">
@@ -532,9 +532,9 @@ function FeatureRows({
     "flex min-h-[52px] w-full items-center gap-3 py-2.5 text-left text-[#424950] transition active:scale-[.99] dark:text-[#e1e7ea]";
 
   return (
-    <div className="divide-y divide-[#eceef0] dark:divide-[#293238]">
+    <div className="divide-y divide-[#eceef0] dark:divide-[#1a1a1a]">
       <button type="button" onClick={() => toggle("kyc")} className={rowClass}>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
           <SettingsIcon name="kyc" />
         </span>
         <span className="min-w-0 flex-1 text-sm font-medium text-[#424950] dark:text-[#e1e7ea]">
@@ -551,7 +551,7 @@ function FeatureRows({
             Verification services are not connected yet, so no documents should
             be uploaded here.
           </p>
-          <span className="inline-block rounded-md bg-[#f1f3f4] px-2 py-1 text-[10px] font-medium text-[#737d85] dark:bg-[#252e34] dark:text-[#b4bec4]">
+          <span className="inline-block rounded-md bg-[#f1f3f4] px-2 py-1 text-[10px] font-medium text-[#737d85] dark:bg-[#1a1a1a] dark:text-[#b4bec4]">
             Verification unavailable
           </span>
         </div>
@@ -562,7 +562,7 @@ function FeatureRows({
         onClick={() => toggle("invoice")}
         className={rowClass}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
           <SettingsIcon name="invoice" />
         </span>
         <span className="min-w-0 flex-1 text-sm font-medium text-[#424950]">
@@ -618,7 +618,7 @@ function FeatureRows({
         onClick={() => toggle("wallets")}
         className={rowClass}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
           <SettingsIcon name="wallet" />
         </span>
         <span className="min-w-0 flex-1 text-sm font-medium text-[#424950]">
@@ -640,7 +640,7 @@ function FeatureRows({
         onClick={() => toggle("referral")}
         className={rowClass}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
           <SettingsIcon name="referral" />
         </span>
         <span className="min-w-0 flex-1 text-sm font-medium text-[#424950]">
@@ -683,7 +683,7 @@ function FeatureRows({
         href="/docs"
         className={`${rowClass} text-sm font-medium text-[#424950] dark:text-[#e1e7ea]`}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#222b31] dark:text-[#c6d0d6]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962] dark:bg-[#141414] dark:text-[#c6d0d6]">
           <SettingsIcon name="support" />
         </span>
         <span className="min-w-0 flex-1">Customer support &amp; help</span>
@@ -764,7 +764,7 @@ export function SettingsPanel({
           className="absolute inset-0 bg-black/40"
         />
         <section className="absolute inset-x-0 top-0 bottom-[calc(59px+env(safe-area-inset-bottom))] flex flex-col overflow-hidden bg-[#f6f7f9] text-[#343a40] shadow-2xl dark:bg-[#11171b] dark:text-[#eef2f4]">
-          <header className="flex h-[58px] shrink-0 items-center justify-between border-b border-[#e7e9ec] bg-white px-4 dark:border-[#293238] dark:bg-[#171e23]">
+          <header className="flex h-[58px] shrink-0 items-center justify-between border-b border-[#e7e9ec] bg-white px-4 dark:border-[#1a1a1a] dark:bg-black">
             <div className="flex items-center gap-2.5">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#071720] text-white">
                 <SettingsIcon name="wallet" />
@@ -780,7 +780,7 @@ export function SettingsPanel({
             </button>
           </header>
           <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-5">
-            <div className="my-4 flex items-center gap-3 rounded-2xl border border-[#e9ecee] bg-white p-4 dark:border-[#293238] dark:bg-[#171e23]">
+            <div className="my-4 flex items-center gap-3 rounded-2xl border border-[#e9ecee] bg-white p-4 dark:border-[#1a1a1a] dark:bg-black">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e8f4ed] text-base font-bold text-[#188453]">
                 {avatar}
               </span>
@@ -794,14 +794,14 @@ export function SettingsPanel({
               </span>
             </div>
 
-            <section className="rounded-2xl border border-[#e9ecee] bg-white px-4 dark:border-[#293238] dark:bg-[#171e23]">
+            <section className="rounded-2xl border border-[#e9ecee] bg-white px-4 dark:border-[#1a1a1a] dark:bg-black">
               <SwitchRow
                 icon="moon"
                 label="Dark mode"
                 checked={darkMode}
                 onChange={() => changeTheme(!darkMode)}
               />
-              <div className="border-t border-[#eceef0] dark:border-[#293238]">
+              <div className="border-t border-[#eceef0] dark:border-[#1a1a1a]">
                 <SwitchRow
                   icon="eye"
                   label="Hide balance"
@@ -809,7 +809,7 @@ export function SettingsPanel({
                   onChange={() => changeHideBalance(!hideBalance)}
                 />
               </div>
-              <div className="flex min-h-[54px] items-center gap-3 border-t border-[#eceef0] py-2 dark:border-[#293238]">
+              <div className="flex min-h-[54px] items-center gap-3 border-t border-[#eceef0] py-2 dark:border-[#1a1a1a]">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f2f5f7] text-[#4e5962]">
                   <SettingsIcon name="currency" />
                 </span>
@@ -829,7 +829,7 @@ export function SettingsPanel({
                   <option value="EUR">EUR</option>
                 </select>
               </div>
-              <div className="border-t border-[#eceef0] dark:border-[#293238]">
+              <div className="border-t border-[#eceef0] dark:border-[#1a1a1a]">
                 <FeatureRows
                   user={user}
                   expanded={expanded}
@@ -846,7 +846,7 @@ export function SettingsPanel({
 
   return (
     <div className="mt-6">
-      <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#e8ecef] bg-white p-5 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-6 dark:border-[#293238] dark:bg-[#171e23]">
+      <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#e8ecef] bg-white p-5 shadow-[0_8px_24px_rgba(25,36,50,0.035)] sm:p-6 dark:border-[#1a1a1a] dark:bg-black">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-[#e8f4ed] text-lg font-bold text-[#188453]">
           {avatar}
         </span>
@@ -864,7 +864,7 @@ export function SettingsPanel({
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav
           aria-label="Settings sections"
-          className="hidden rounded-2xl border border-[#e8ecef] bg-white p-2 lg:block dark:border-[#293238] dark:bg-[#171e23]"
+          className="hidden rounded-2xl border border-[#e8ecef] bg-white p-2 lg:block dark:border-[#1a1a1a] dark:bg-black"
         >
           {[
             ["Preferences", "#preferences"],
@@ -884,17 +884,17 @@ export function SettingsPanel({
         <div className="space-y-5">
           <section
             id="preferences"
-            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#293238] dark:bg-[#171e23]"
+            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#1a1a1a] dark:bg-black"
           >
-            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#293238]">
+            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#1a1a1a]">
               <h2 className="text-sm font-bold text-[#30373e] dark:text-[#f0f3f5]">
                 Preferences
               </h2>
               <p className="mt-1 text-xs text-[#8b939a]">
-                Personalize how QuiloxLedger looks and displays balances.
+                Personalize how QuiloxWallet looks and displays balances.
               </p>
             </div>
-            <div className="divide-y divide-[#edf0f2] dark:divide-[#293238]">
+            <div className="divide-y divide-[#edf0f2] dark:divide-[#1a1a1a]">
               <SwitchRow
                 icon="moon"
                 label="Dark mode"
@@ -927,7 +927,7 @@ export function SettingsPanel({
                   onChange={(event) =>
                     changeCurrency(event.target.value as WalletCurrency)
                   }
-                  className="h-10 rounded-lg border border-[#e3e7ea] bg-white px-3 text-sm font-semibold text-[#46515a] outline-none focus:border-[#78a8c4] dark:border-[#364149] dark:bg-[#202930] dark:text-[#e7ecef]"
+                  className="h-10 rounded-lg border border-[#e3e7ea] bg-white px-3 text-sm font-semibold text-[#46515a] outline-none focus:border-[#78a8c4] dark:border-[#262626] dark:bg-[#0a0a0a] dark:text-[#e7ecef]"
                 >
                   <option value="NGN">NGN · Naira</option>
                   <option value="USD">USD · US Dollar</option>
@@ -939,9 +939,9 @@ export function SettingsPanel({
 
           <section
             id="security"
-            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#293238] dark:bg-[#171e23]"
+            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#1a1a1a] dark:bg-black"
           >
-            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#293238]">
+            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#1a1a1a]">
               <h2 className="text-sm font-bold text-[#30373e] dark:text-[#f0f3f5]">
                 Account security
               </h2>
@@ -956,9 +956,9 @@ export function SettingsPanel({
 
           <section
             id="services"
-            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#293238] dark:bg-[#171e23]"
+            className="scroll-mt-24 rounded-2xl border border-[#e8ecef] bg-white p-4 shadow-[0_8px_24px_rgba(25,36,50,0.025)] sm:p-6 dark:border-[#1a1a1a] dark:bg-black"
           >
-            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#293238]">
+            <div className="border-b border-[#edf0f2] pb-4 dark:border-[#1a1a1a]">
               <h2 className="text-sm font-bold text-[#30373e] dark:text-[#f0f3f5]">
                 Wallet services
               </h2>
@@ -976,7 +976,7 @@ export function SettingsPanel({
             </div>
           </section>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e8ecef] bg-white p-4 dark:border-[#293238] dark:bg-[#171e23]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e8ecef] bg-white p-4 dark:border-[#1a1a1a] dark:bg-black">
             <div>
               <p className="text-sm font-semibold text-[#404850] dark:text-[#e8edef]">
                 Need a hand?
@@ -987,7 +987,7 @@ export function SettingsPanel({
             </div>
             <Link
               href="/docs"
-              className="inline-flex h-9 items-center rounded-lg border border-[#e3e7ea] px-3 text-xs font-semibold text-[#46515a] hover:bg-[#f7f8f9] dark:border-[#364149] dark:text-[#d8e0e4] dark:hover:bg-[#202930]"
+              className="inline-flex h-9 items-center rounded-lg border border-[#e3e7ea] px-3 text-xs font-semibold text-[#46515a] hover:bg-[#f7f8f9] dark:border-[#262626] dark:text-[#d8e0e4] dark:hover:bg-[#202930]"
             >
               Help center
             </Link>

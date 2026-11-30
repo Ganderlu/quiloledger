@@ -91,7 +91,7 @@ function RegisterIcon({
 function RegisterBrand() {
   return (
     <div
-      aria-label="QuiloxLedger"
+      aria-label="QuiloxWallet"
       className="relative grid h-14 w-14 place-items-center text-[#18c9c2] sm:h-[62px] sm:w-[62px]"
     >
       <span className="absolute left-0 top-2 h-2.5 w-2.5 rounded-full bg-current" />
@@ -188,14 +188,14 @@ export default function RegisterPage() {
 
       <Link
         href="/"
-        aria-label="QuiloxLedger home"
+        aria-label="QuiloxWallet home"
         className="mb-4 shrink-0 transition hover:scale-[1.03] active:scale-95 sm:mb-5"
       >
         <RegisterBrand />
       </Link>
 
       <section className="w-full max-w-[565px] rounded-xl border border-white/[.1] bg-[#050609]/95 px-4 pb-6 pt-5 shadow-[0_28px_100px_rgba(0,0,0,.55)] backdrop-blur-xl sm:px-6 sm:pb-8 sm:pt-6 md:px-6">
-        <h1 className="sr-only">Create your QuiloxLedger wallet</h1>
+        <h1 className="sr-only">Create your QuiloxWallet wallet</h1>
         <p className="text-center text-xs leading-5 text-slate-200 sm:text-sm">
           Already registered?{" "}
           <Link
