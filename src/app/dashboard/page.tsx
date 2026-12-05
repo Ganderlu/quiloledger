@@ -771,7 +771,7 @@ export default function DashboardPage() {
             <div className="relative overflow-hidden rounded-[10px] bg-[#075b9d] px-4 py-3.5 text-white shadow-[0_8px_22px_rgba(5,75,130,0.12)] sm:rounded-2xl sm:px-7 sm:py-6">
               <div className="pointer-events-none absolute -right-8 -top-20 h-52 w-52 rounded-full border border-white/10" />
               <div className="pointer-events-none absolute -right-2 -top-12 h-40 w-40 rounded-full border border-white/10" />
-              <div className="relative flex items-start justify-between">
+              <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <div className="text-[12px] font-semibold tracking-wide text-white/80 sm:text-sm">
                     Total Value
@@ -797,19 +797,19 @@ export default function DashboardPage() {
                     </button>
                   </div>
                 </div>
-                <div className="flex flex-col items-end gap-2.5">
+                <div className="flex w-full flex-col items-center gap-1.5 sm:w-auto sm:items-end sm:gap-2.5">
                   <button
                     type="button"
                     aria-label="Refresh market preview"
                     onClick={refreshMarket}
-                    className="grid h-8 w-8 place-items-center rounded-full text-white/90 transition hover:bg-white/10 active:scale-95"
+                    className="ml-auto grid h-8 w-8 place-items-center rounded-full text-white/90 transition hover:bg-white/10 active:scale-95"
                   >
                     <Icon
                       name="refresh"
                       className={`h-[17px] w-[17px] ${refreshing ? "animate-spin" : ""}`}
                     />
                   </button>
-                  <div className="flex items-center gap-1.5 sm:gap-2">
+                  <div className="flex w-full items-center justify-center gap-2 sm:w-auto sm:justify-end">
                     <Link
                       href="/deposit"
                       className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-95 sm:text-sm"
