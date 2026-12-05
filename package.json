@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@web3icons/react": "^4.1.28",
     "firebase": "^13.2.0",
     "firebase-admin": "^13.10.0",
     "next": "16.2.1",

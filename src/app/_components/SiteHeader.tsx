@@ -282,6 +282,8 @@ export function SiteHeader() {
     pathname === "/settings" ||
     pathname === "/send" ||
     pathname === "/receive" ||
+    pathname === "/deposit" ||
+    pathname === "/withdraw" ||
     pathname === "/profile" ||
     pathname === "/admin"
   ) {

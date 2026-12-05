@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "./_components/SiteHeader";
 import { cookies } from "next/headers";
+import TawkToChat from "./_components/TawkToChat";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,6 +39,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
+        <TawkToChat />
       </body>
     </html>
   );

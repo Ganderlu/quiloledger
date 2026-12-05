@@ -797,17 +797,38 @@ export default function DashboardPage() {
                     </button>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  aria-label="Refresh market preview"
-                  onClick={refreshMarket}
-                  className="grid h-8 w-8 place-items-center rounded-full text-white/90 transition hover:bg-white/10 active:scale-95"
-                >
-                  <Icon
-                    name="refresh"
-                    className={`h-[17px] w-[17px] ${refreshing ? "animate-spin" : ""}`}
-                  />
-                </button>
+                <div className="flex flex-col items-end gap-2.5">
+                  <button
+                    type="button"
+                    aria-label="Refresh market preview"
+                    onClick={refreshMarket}
+                    className="grid h-8 w-8 place-items-center rounded-full text-white/90 transition hover:bg-white/10 active:scale-95"
+                  >
+                    <Icon
+                      name="refresh"
+                      className={`h-[17px] w-[17px] ${refreshing ? "animate-spin" : ""}`}
+                    />
+                  </button>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <Link
+                      href="/deposit"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-95 sm:text-sm"
+                    >
+                      <Icon
+                        name="receive"
+                        className="h-3.5 w-3.5 sm:h-4 sm:w-4"
+                      />
+                      Deposit
+                    </Link>
+                    <Link
+                      href="/withdraw"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-95 sm:text-sm"
+                    >
+                      <Icon name="send" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      Withdraw
+                    </Link>
+                  </div>
+                </div>
               </div>
               <div className="relative mt-4 hidden items-center gap-2 text-xs text-white/70 sm:flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#47df83]" />
@@ -1069,15 +1090,6 @@ export default function DashboardPage() {
         </section>
       </main>
 
-      <button
-        type="button"
-        aria-label="Contact support"
-        onClick={() => showNotice("Support chat is coming soon.")}
-        className="fixed right-3 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#050607] text-white shadow-lg transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
-        style={{ bottom: "calc(78px + env(safe-area-inset-bottom))" }}
-      >
-        <Icon name="chat" className="h-6 w-6" />
-      </button>
       {notice ? (
         <div
           role="status"
