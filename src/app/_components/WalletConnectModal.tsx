@@ -12,6 +12,7 @@ import WalletRabby from "@web3icons/react/icons/wallets/WalletRabby";
 import WalletRainbow from "@web3icons/react/icons/wallets/WalletRainbow";
 import WalletTrust from "@web3icons/react/icons/wallets/WalletTrust";
 import WalletZerion from "@web3icons/react/icons/wallets/WalletZerion";
+import { auth } from "@/lib/firebase";
 
 export type WalletConnection = {
   address: string;
@@ -360,6 +361,21 @@ export function WalletConnectModal({
     (next: WalletConnection | null) => {
       saveConnection(next);
       onConnectionChange(next);
+      void (async () => {
+        const user = auth.currentUser;
+        if (!user) return;
+        try {
+          const token = await user.getIdToken();
+          await fetch("/api/wallet/connections", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ connection: next }),
+          });
+        } catch {}
+      })();
     },
     [onConnectionChange],
   );

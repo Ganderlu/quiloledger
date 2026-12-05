@@ -62,6 +62,7 @@ export async function GET(request: Request) {
         country: profile.country ?? "",
         countryCode: profile.countryCode ?? "",
         currency: profile.currency ?? "",
+        balance: typeof profile.balance === "number" ? profile.balance : 0,
         emailVerified: account?.emailVerified ?? false,
         disabled: account?.disabled ?? null,
         createdAt: createdAt instanceof Date ? createdAt.toISOString() : null,

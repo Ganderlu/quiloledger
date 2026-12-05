@@ -285,7 +285,7 @@ export function SiteHeader() {
     pathname === "/deposit" ||
     pathname === "/withdraw" ||
     pathname === "/profile" ||
-    pathname === "/admin"
+    (pathname === "/admin" || pathname.startsWith("/admin/"))
   ) {
     return null;
   }

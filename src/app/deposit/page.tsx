@@ -149,7 +149,7 @@ export default function DepositPage() {
   };
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-black text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-white text-[#172334] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="Deposit" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 pb-28 sm:px-6 sm:py-10 sm:pb-10">
         <div className="mx-auto max-w-2xl">
@@ -157,7 +157,7 @@ export default function DepositPage() {
             Deposit funds
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Deposit</h1>
-          <p className="mt-2 text-sm leading-6 text-[#77828a] dark:text-[#aebac0]">
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-[#aebac0]">
             Send crypto to the address below, then submit your transaction hash
             for verification. Your account will be credited once an admin
             confirms the transfer.
@@ -188,17 +188,17 @@ export default function DepositPage() {
           </section>
 
           {/* Step 1: Choose network & asset */}
-          <section className="mt-5 rounded-2xl border border-[#293238] bg-[#171e23] p-4 sm:p-6">
+          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-[#293238] dark:bg-[#11181d]">
             <div className="flex items-center gap-2">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#075b9d] text-xs font-bold text-white">
                 1
               </span>
-              <h2 className="text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Choose network & asset
               </h2>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <label className="text-[11px] font-semibold text-[#aebac0]">
+              <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Network
                 <select
                   value={chainId}
@@ -207,7 +207,7 @@ export default function DepositPage() {
                     setChainId(next);
                     setAssetSymbol(getTradeTokens(next)[0]?.symbol ?? "ETH");
                   }}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 >
                   {networkOptions.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -216,12 +216,12 @@ export default function DepositPage() {
                   ))}
                 </select>
               </label>
-              <label className="text-[11px] font-semibold text-[#aebac0]">
+              <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Asset
                 <select
                   value={token.symbol}
                   onChange={(event) => setAssetSymbol(event.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 >
                   {tokens.map((item) => (
                     <option key={item.address} value={item.symbol}>
@@ -234,18 +234,18 @@ export default function DepositPage() {
           </section>
 
           {/* Step 2: Deposit address */}
-          <section className="mt-5 rounded-2xl border border-[#293238] bg-[#171e23] p-4 sm:p-6">
+          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-[#293238] dark:bg-[#11181d]">
             <div className="flex items-center gap-2">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#075b9d] text-xs font-bold text-white">
                 2
               </span>
-              <h2 className="text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Send {token.symbol} to this address
               </h2>
             </div>
 
             <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row sm:items-start">
-              <div className="rounded-xl border border-[#3a474f] bg-white p-2.5">
+              <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-[#3a474f]">
                 <Image
                   src={qrCodeUrl}
                   alt={`QR code for deposit address`}
@@ -256,10 +256,10 @@ export default function DepositPage() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold text-[#aebac0]">
+                <p className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                   {networkName} deposit address
                 </p>
-                <p className="mt-2 break-all rounded-xl bg-[#202930] px-3 py-3 font-mono text-xs leading-5 text-white">
+                <p className="mt-2 break-all rounded-xl bg-slate-100 px-3 py-3 font-mono text-xs leading-5 text-slate-800 dark:bg-[#202930] dark:text-white">
                   {DEPOSIT_ADDRESS}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -292,23 +292,23 @@ export default function DepositPage() {
                   </button>
                 </div>
                 {copyStatus === "copied" ? (
-                  <p className="mt-2 text-xs text-[#a9dfbf]">
+                  <p className="mt-2 text-xs text-emerald-700 dark:text-[#a9dfbf]">
                     Address copied to clipboard.
                   </p>
                 ) : null}
                 {copyStatus === "failed" ? (
-                  <p className="mt-2 text-xs text-[#f0a5a5]">
+                  <p className="mt-2 text-xs text-rose-600 dark:text-[#f0a5a5]">
                     Copy failed. Select the address to copy it manually.
                   </p>
                 ) : null}
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl bg-[#1d2a23] px-3 py-3 text-[11px] leading-5 text-[#bfe0cb]">
-              <p className="font-semibold text-[#d9f0df]">
+            <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-[11px] leading-5 text-emerald-800 dark:border-[#2f4a3a] dark:bg-[#1d2a23] dark:text-[#bfe0cb]">
+              <p className="font-semibold text-emerald-900 dark:text-[#d9f0df]">
                 Send only {token.symbol} on the {networkName} network.
               </p>
-              <p className="mt-1 text-[#9ec6ab]">
+              <p className="mt-1 text-emerald-800 dark:text-[#9ec6ab]">
                 Sending other assets or using the wrong network may result in
                 permanent loss. Always double-check the address and network
                 before sending.
@@ -317,22 +317,22 @@ export default function DepositPage() {
           </section>
 
           {/* Step 3: Proof of payment */}
-          <section className="mt-5 rounded-2xl border border-[#293238] bg-[#171e23] p-4 sm:p-6">
+          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-[#293238] dark:bg-[#11181d]">
             <div className="flex items-center gap-2">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#075b9d] text-xs font-bold text-white">
                 3
               </span>
-              <h2 className="text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Submit proof of payment
               </h2>
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-[#8998a1]">
+            <p className="mt-2 text-[11px] leading-5 text-slate-600 dark:text-[#8998a1]">
               After sending, paste the transaction hash so an admin can verify
               and credit your account.
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <label className="text-[11px] font-semibold text-[#aebac0]">
+              <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Amount ({token.symbol})
                 <input
                   type="number"
@@ -340,19 +340,19 @@ export default function DepositPage() {
                   value={formAmount}
                   onChange={(e) => setFormAmount(e.target.value)}
                   placeholder="0.00"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none focus:border-[#71b8ea]"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-400 dark:border-[#3a474f] dark:bg-[#202930] dark:text-white dark:focus:border-[#71b8ea]"
                 />
               </label>
-              <label className="text-[11px] font-semibold text-[#aebac0]">
+              <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Network
-                <div className="mt-1.5 flex h-11 items-center rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white">
+                <div className="mt-1.5 flex h-11 items-center rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-700 dark:border-[#3a474f] dark:bg-[#202930] dark:text-white">
                   {networkName}
                 </div>
               </label>
             </div>
 
             <label
-              className="mt-3 block text-[11px] font-semibold text-[#aebac0]"
+              className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]"
               htmlFor="txHash"
             >
               Transaction hash
@@ -362,12 +362,12 @@ export default function DepositPage() {
                 value={formTxHash}
                 onChange={(e) => setFormTxHash(e.target.value)}
                 placeholder="0x..."
-                className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 font-mono text-xs text-white outline-none focus:border-[#71b8ea]"
+                className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 outline-none focus:border-blue-400 dark:border-[#3a474f] dark:bg-[#202930] dark:text-white dark:focus:border-[#71b8ea]"
               />
             </label>
 
             <label
-              className="mt-3 block text-[11px] font-semibold text-[#aebac0]"
+              className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]"
               htmlFor="note"
             >
               Note (optional)
@@ -376,17 +376,17 @@ export default function DepositPage() {
                 value={formNote}
                 onChange={(e) => setFormNote(e.target.value)}
                 placeholder="Anything we should know?"
-                className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none focus:border-[#71b8ea]"
+                className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-400 dark:border-[#3a474f] dark:bg-[#202930] dark:text-white dark:focus:border-[#71b8ea]"
               />
             </label>
 
             {formError ? (
-              <p className="mt-3 text-xs leading-5 text-[#f0a5a5]">
+              <p className="mt-3 text-xs leading-5 text-rose-600 dark:text-[#f0a5a5]">
                 {formError}
               </p>
             ) : null}
             {formSuccess ? (
-              <p className="mt-3 text-xs leading-5 text-[#a9dfbf]">
+              <p className="mt-3 text-xs leading-5 text-emerald-700 dark:text-[#a9dfbf]">
                 {formSuccess}
               </p>
             ) : null}
@@ -401,7 +401,7 @@ export default function DepositPage() {
             </button>
           </section>
 
-          <p className="mt-4 text-[10px] leading-5 text-[#8998a1]">
+          <p className="mt-4 text-[10px] leading-5 text-slate-500 dark:text-[#8998a1]">
             Deposits are credited after an admin verifies the on-chain transfer.
             QuiloxWallet never asks for your recovery phrase or private key.
           </p>

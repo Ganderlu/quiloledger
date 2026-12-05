@@ -188,6 +188,10 @@ export default function DashboardPage() {
   const [marketUpdatedAt, setMarketUpdatedAt] = useState("");
   const [marketRefresh, setMarketRefresh] = useState(0);
   const [balanceVisible, setBalanceVisible] = useState(true);
+  const [totalValue, setTotalValue] = useState<number | null>(null);
+  const [totalValueCurrency, setTotalValueCurrency] = useState<string | null>(
+    null,
+  );
   const [notice, setNotice] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<WalletNotification[]>([]);
@@ -312,6 +316,39 @@ export default function DashboardPage() {
     });
     return () => unsubscribe();
   }, [router]);
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    void (async () => {
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch("/api/deposit/requests", {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (!response.ok)
+          throw new Error("Could not load account total value.");
+        const result = (await response.json()) as {
+          balance?: unknown;
+          currency?: unknown;
+        };
+        if (active && typeof result.balance === "number") {
+          setTotalValue(result.balance);
+        }
+        if (active && typeof result.currency === "string" && result.currency) {
+          setTotalValueCurrency(result.currency.toUpperCase());
+        }
+      } catch {
+        if (active) setTotalValue(null);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
+  const displayedValueCurrency = totalValueCurrency ?? currency;
 
   useEffect(() => {
     const syncPreferences = () => {
@@ -778,13 +815,22 @@ export default function DashboardPage() {
                   </div>
                   <div className="mt-1 flex items-center gap-3 text-[26px] font-medium leading-none tracking-tight sm:mt-2 sm:text-4xl">
                     <span className="text-[21px] sm:text-3xl">
-                      {currency === "USD"
+                      {displayedValueCurrency === "USD"
                         ? "$"
-                        : currency === "EUR"
+                        : displayedValueCurrency === "EUR"
                           ? "€"
                           : "₦"}
                     </span>
-                    <span>{balanceVisible ? "0.00" : "••••••"}</span>
+                    <span>
+                      {balanceVisible
+                        ? totalValue === null
+                          ? "—"
+                          : totalValue.toLocaleString("en-US", {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })
+                        : "••••••"}
+                    </span>
                     <button
                       type="button"
                       aria-label={
@@ -832,7 +878,8 @@ export default function DashboardPage() {
               </div>
               <div className="relative mt-4 hidden items-center gap-2 text-xs text-white/70 sm:flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#47df83]" />
-                Wallet balance<span className="ml-auto">{currency}</span>
+                Wallet balance
+                <span className="ml-auto">{displayedValueCurrency}</span>
               </div>
             </div>
 

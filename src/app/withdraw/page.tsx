@@ -250,7 +250,7 @@ export default function WithdrawPage() {
   }
 
   return (
-    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-black text-[#e9eef0]">
+    <div className="qlx-wallet-app min-h-screen flex-1 overflow-x-hidden bg-white text-[#172334] dark:bg-black dark:text-[#e9eef0]">
       <WalletPageHeader active="Withdraw" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 pb-28 sm:px-6 sm:py-10 sm:pb-10">
         <div className="mx-auto max-w-xl">
@@ -258,20 +258,20 @@ export default function WithdrawPage() {
             Withdraw funds
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Withdraw</h1>
-          <p className="mt-2 text-sm leading-6 text-[#77828a] dark:text-[#aebac0]">
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-[#aebac0]">
             Send crypto to an external wallet or withdraw fiat to your bank
             account.
           </p>
 
           {/* Tabs */}
-          <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-[#293238] bg-[#171e23] p-1">
+          <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-[#293238] dark:bg-[#11181d]">
             <button
               type="button"
               onClick={() => setTab("crypto")}
               className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                 tab === "crypto"
                   ? "bg-[#075b9d] text-white shadow-sm"
-                  : "text-[#9aa5ad] hover:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-[#9aa5ad] dark:hover:text-white"
               }`}
             >
               Crypto
@@ -282,7 +282,7 @@ export default function WithdrawPage() {
               className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                 tab === "fiat"
                   ? "bg-[#075b9d] text-white shadow-sm"
-                  : "text-[#9aa5ad] hover:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-[#9aa5ad] dark:hover:text-white"
               }`}
             >
               Fiat (bank)
@@ -290,9 +290,9 @@ export default function WithdrawPage() {
           </div>
 
           {tab === "crypto" ? (
-            <section className="mt-5 rounded-2xl border border-[#293238] bg-[#171e23] p-4 text-[#e9eef0] sm:p-6">
+            <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 text-[#172334] shadow-sm sm:p-6 dark:border-[#293238] dark:bg-[#11181d] dark:text-[#e9eef0]">
               <div className="grid grid-cols-2 gap-3">
-                <label className="text-[11px] font-semibold text-[#aebac0]">
+                <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                   Network
                   <select
                     value={chainId}
@@ -300,18 +300,18 @@ export default function WithdrawPage() {
                       setChainId(Number(event.target.value) as TradeChainId);
                       setAssetSymbol("ETH");
                     }}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                   >
                     <option value={1}>Ethereum</option>
                     <option value={8453}>Base</option>
                   </select>
                 </label>
-                <label className="text-[11px] font-semibold text-[#aebac0]">
+                <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                   Asset
                   <select
                     value={token.symbol}
                     onChange={(event) => setAssetSymbol(event.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                   >
                     {tokens.map((item) => (
                       <option key={item.address} value={item.symbol}>
@@ -323,7 +323,7 @@ export default function WithdrawPage() {
               </div>
 
               <label
-                className="mt-4 block text-[11px] font-semibold text-[#aebac0]"
+                className="mt-4 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]"
                 htmlFor="recipient"
               >
                 Recipient wallet address
@@ -333,39 +333,39 @@ export default function WithdrawPage() {
                   value={recipient}
                   onChange={(event) => setRecipient(event.target.value)}
                   placeholder="0x..."
-                  className="mt-1.5 h-12 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 font-mono text-sm text-white outline-none focus:border-[#71b8ea]"
+                  className="mt-1.5 h-12 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-sm text-slate-900 outline-none focus:border-blue-400 dark:border-[#3a474f] dark:bg-[#202930] dark:text-white dark:focus:border-[#71b8ea]"
                 />
               </label>
 
               <label
-                className="mt-4 block text-[11px] font-semibold text-[#aebac0]"
+                className="mt-4 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]"
                 htmlFor="amount"
               >
                 Amount
-                <div className="mt-1.5 flex h-12 items-center rounded-xl border border-[#3a474f] bg-[#202930] pr-3 focus-within:border-[#71b8ea]">
+                <div className="mt-1.5 flex h-12 items-center rounded-xl border border-slate-300 bg-white pr-3 focus-within:border-blue-400 dark:border-[#3a474f] dark:bg-[#202930] dark:focus-within:border-[#71b8ea]">
                   <input
                     id="amount"
                     inputMode="decimal"
                     value={amount}
                     onChange={(event) => setAmount(event.target.value)}
                     placeholder="0.00"
-                    className="min-w-0 flex-1 bg-transparent px-3 text-base font-semibold text-white outline-none"
+                    className="min-w-0 flex-1 bg-transparent px-3 text-base font-semibold text-slate-900 outline-none dark:text-white"
                   />
-                  <span className="text-xs font-bold text-[#aebac0]">
+                  <span className="text-xs font-bold text-slate-600 dark:text-[#aebac0]">
                     {token.symbol}
                   </span>
                 </div>
               </label>
 
               {errors.length ? (
-                <p className="mt-3 text-xs leading-5 text-[#f0a5a5]">
+                <p className="mt-3 text-xs leading-5 text-rose-600 dark:text-[#f0a5a5]">
                   {errors[0]}
                 </p>
               ) : null}
               {error ? (
                 <p
                   role="alert"
-                  className="mt-3 text-xs leading-5 text-[#f0a5a5]"
+                  className="mt-3 text-xs leading-5 text-rose-600 dark:text-[#f0a5a5]"
                 >
                   {error}
                 </p>
@@ -373,7 +373,7 @@ export default function WithdrawPage() {
               {notice ? (
                 <p
                   role="status"
-                  className="mt-3 text-xs leading-5 text-[#a9dfbf]"
+                  className="mt-3 text-xs leading-5 text-emerald-700 dark:text-[#a9dfbf]"
                 >
                   {notice}
                 </p>
@@ -403,13 +403,13 @@ export default function WithdrawPage() {
               </button>
             </section>
           ) : (
-            <section className="mt-5 rounded-2xl border border-[#293238] bg-[#171e23] p-4 text-[#e9eef0] sm:p-6">
+            <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 text-[#172334] shadow-sm sm:p-6 dark:border-[#293238] dark:bg-[#11181d] dark:text-[#e9eef0]">
               {lastRequest ? (
-                <div className="mb-4 rounded-xl border border-[#2f4a3a] bg-[#1d2a23] p-3.5">
-                  <p className="text-xs font-semibold text-[#a9dfbf]">
+                <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 dark:border-[#2f4a3a] dark:bg-[#1d2a23]">
+                  <p className="text-xs font-semibold text-emerald-800 dark:text-[#a9dfbf]">
                     Withdrawal request received
                   </p>
-                  <p className="mt-1 text-[11px] text-[#bfe0cb]">
+                  <p className="mt-1 text-[11px] text-emerald-800 dark:text-[#bfe0cb]">
                     Reference {lastRequest.id} · {lastRequest.amount}{" "}
                     {lastRequest.currency} · {lastRequest.bankName}
                   </p>
@@ -417,12 +417,12 @@ export default function WithdrawPage() {
               ) : null}
 
               <div className="grid grid-cols-2 gap-3">
-                <label className="text-[11px] font-semibold text-[#aebac0]">
+                <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                   Currency
                   <select
                     value={fiatCurrency}
                     onChange={(e) => setFiatCurrency(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                   >
                     {fiatCurrencies.map((c) => (
                       <option key={c} value={c}>
@@ -431,7 +431,7 @@ export default function WithdrawPage() {
                     ))}
                   </select>
                 </label>
-                <label className="text-[11px] font-semibold text-[#aebac0]">
+                <label className="text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                   Amount
                   <input
                     type="number"
@@ -439,55 +439,55 @@ export default function WithdrawPage() {
                     value={fiatAmount}
                     onChange={(e) => setFiatAmount(e.target.value)}
                     placeholder="100.00"
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                   />
                 </label>
               </div>
 
-              <label className="mt-3 block text-[11px] font-semibold text-[#aebac0]">
+              <label className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Bank name
                 <input
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                   placeholder="e.g. First Bank of Nigeria"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 />
               </label>
 
-              <label className="mt-3 block text-[11px] font-semibold text-[#aebac0]">
+              <label className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Account holder name
                 <input
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
                   placeholder="Full name on the account"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 text-sm text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 />
               </label>
 
-              <label className="mt-3 block text-[11px] font-semibold text-[#aebac0]">
+              <label className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 Account number / IBAN
                 <input
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
                   placeholder="Account number or IBAN"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 font-mono text-sm text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-sm text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 />
               </label>
 
-              <label className="mt-3 block text-[11px] font-semibold text-[#aebac0]">
+              <label className="mt-3 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]">
                 SWIFT / BIC
                 <input
                   value={swift}
                   onChange={(e) => setSwift(e.target.value.toUpperCase())}
                   placeholder="e.g. FBNINGLA"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#3a474f] bg-[#202930] px-3 font-mono text-sm uppercase text-white outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-sm uppercase text-slate-900 outline-none dark:border-[#3a474f] dark:bg-[#202930] dark:text-white"
                 />
               </label>
 
               {fiatError ? (
                 <p
                   role="alert"
-                  className="mt-3 text-xs leading-5 text-[#f0a5a5]"
+                  className="mt-3 text-xs leading-5 text-rose-600 dark:text-[#f0a5a5]"
                 >
                   {fiatError}
                 </p>
@@ -495,7 +495,7 @@ export default function WithdrawPage() {
               {fiatNotice ? (
                 <p
                   role="status"
-                  className="mt-3 text-xs leading-5 text-[#a9dfbf]"
+                  className="mt-3 text-xs leading-5 text-emerald-700 dark:text-[#a9dfbf]"
                 >
                   {fiatNotice}
                 </p>
@@ -509,14 +509,14 @@ export default function WithdrawPage() {
               >
                 {submitting ? "Submitting…" : "Request withdrawal"}
               </button>
-              <p className="mt-2 text-center text-[10px] text-[#8998a1]">
+              <p className="mt-2 text-center text-[10px] text-slate-500 dark:text-[#8998a1]">
                 Withdrawals are reviewed manually for security. You will be
                 notified once processed.
               </p>
             </section>
           )}
 
-          <p className="mt-3 text-[10px] leading-5 text-[#8998a1]">
+          <p className="mt-3 text-[10px] leading-5 text-slate-500 dark:text-[#8998a1]">
             Make sure the destination details are correct before confirming.
             Funds cannot be reversed once sent.
           </p>

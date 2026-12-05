@@ -123,13 +123,17 @@ export async function GET(request: NextRequest) {
       typeof userDoc.get("balance") === "number"
         ? (userDoc.get("balance") as number)
         : 0;
+    const currency =
+      typeof userDoc.get("currency") === "string"
+        ? (userDoc.get("currency") as string)
+        : "";
 
     const requests = requestsSnapshot.docs.map((document) =>
       serializeRequest(document.id, document.data() as Record<string, unknown>),
     );
 
     return NextResponse.json(
-      { balance, requests },
+      { balance, currency, requests },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

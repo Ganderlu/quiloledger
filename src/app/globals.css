@@ -34,7 +34,6 @@ html {
 
 .dark .qlx-wallet-app header,
 .dark .qlx-wallet-app aside,
-.dark .qlx-wallet-app section,
 .dark .qlx-wallet-app nav,
 .dark .qlx-wallet-app [class~="bg-white"] {
   background-color: #000000 !important;
