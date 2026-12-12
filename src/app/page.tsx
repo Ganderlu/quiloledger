@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
     <>
@@ -1097,19 +1099,13 @@ export default function Home() {
             <div className="grid gap-12 lg:grid-cols-[1.5fr_2.5fr]">
               <div className="flex flex-col items-start">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 via-blue-600 to-indigo-600 text-white">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-6 w-6"
-                    >
-                      <path
-                        d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 12V6L12 2Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
+                  <Image
+                    src="/quilox.png"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-xl object-cover"
+                  />
                   <span className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
                     QuiloxWallet
                   </span>

@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
+import { FestiveLights } from "./ChristmasDecorations";
 
 type HeaderIconName =
   | "home"
@@ -285,7 +287,8 @@ export function SiteHeader() {
     pathname === "/deposit" ||
     pathname === "/withdraw" ||
     pathname === "/profile" ||
-    (pathname === "/admin" || pathname.startsWith("/admin/"))
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/")
   ) {
     return null;
   }
@@ -309,24 +312,16 @@ export function SiteHeader() {
           : "sticky top-0 border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-black/60"
       }`}
     >
+      <FestiveLights />
       <div className="mx-auto flex h-16 w-full max-w-none items-center gap-2 px-4 sm:px-6 lg:h-20 lg:gap-3 lg:px-8 xl:gap-4">
         <Link href="/" className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 via-blue-600 to-indigo-600 text-white"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-            >
-              <path
-                d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
+          <Image
+            src="/quilox.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-xl object-cover"
+          />
           <span
             className={`text-lg font-semibold tracking-tight transition-colors ${
               overImage ? "text-white" : "text-blue-700 dark:text-white"

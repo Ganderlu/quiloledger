@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import {
   type AuthError,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { FestiveLights } from "../_components/ChristmasDecorations";
 
 function friendlyError(error: AuthError): string {
   switch (error.code) {
@@ -77,25 +79,13 @@ function LoginIcon({ name }: { name: "mail" | "lock" | "eye" | "eyeOff" }) {
 
 function LoginBrand() {
   return (
-    <div
-      aria-label="QuiloxWallet"
-      className="relative grid h-14 w-14 place-items-center text-[#18c9c2] sm:h-[76px] sm:w-[76px]"
-    >
-      <span className="absolute left-0 top-[10px] h-3 w-3 rounded-full bg-current" />
-      <span className="absolute bottom-1 left-0 h-3 w-3 rounded-full bg-current" />
-      <span className="absolute right-0 top-0 h-3 w-3 rounded-full bg-current" />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 64 64"
-        className="h-12 w-12 sm:h-[62px] sm:w-[62px]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="7"
-        strokeLinecap="square"
-      >
-        <path d="M43 16a22 22 0 0 0-30 30M21 48a22 22 0 0 0 30-30" />
-      </svg>
-    </div>
+    <Image
+      src="/quilox.png"
+      alt="QuiloxWallet"
+      width={152}
+      height={152}
+      className="h-14 w-14 rounded-2xl object-cover sm:h-[76px] sm:w-[76px]"
+    />
   );
 }
 
@@ -116,6 +106,9 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
+      try {
+        window.sessionStorage.setItem("qlx-festive-greeting", "1");
+      } catch {}
       router.push("/dashboard");
     } catch (err) {
       setError(friendlyError(err as AuthError));
@@ -165,6 +158,10 @@ export default function LoginPage() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(3,5,12,.82)_0%,rgba(3,7,18,.68)_45%,rgba(3,5,12,.78)_100%)]"
       />
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20">
+        <FestiveLights />
+      </div>
 
       <Link
         href="/"

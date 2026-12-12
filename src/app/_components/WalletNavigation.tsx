@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { FestiveLights } from "./ChristmasDecorations";
 import {
   getWalletNotifications,
   saveWalletNotifications,
@@ -306,6 +308,7 @@ export function WalletPageHeader({ active }: { active: string }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#eceef1] bg-white/95 backdrop-blur dark:border-[#1a1a1a] dark:bg-[#0a0a0a]/95">
+      <FestiveLights />
       {/* Mobile brand strip */}
       <div className="flex items-center gap-3 px-4 pt-3 pb-2 md:hidden">
         <Link
@@ -313,22 +316,13 @@ export function WalletPageHeader({ active }: { active: string }) {
           aria-label="QuiloxWallet home"
           className="flex shrink-0 items-center gap-3"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white shadow-[0_4px_14px_rgba(34,211,238,0.35)]"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-            >
-              <path
-                d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
+          <Image
+            src="/quilox.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-xl object-cover shadow-[0_4px_14px_rgba(34,211,238,0.35)]"
+          />
           <span className="flex flex-col leading-tight">
             <span className="text-[17px] font-extrabold tracking-tight text-cyan-500">
               QuiloxWallet App
@@ -402,22 +396,13 @@ export function WalletPageHeader({ active }: { active: string }) {
           className="flex shrink-0 items-center gap-2.5"
           aria-label="QuiloxWallet home"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 text-white"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-            >
-              <path
-                d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
+          <Image
+            src="/quilox.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg object-cover"
+          />
           <span className="text-[22px] font-extrabold tracking-tight text-cyan-500">
             QuiloxWallet
           </span>

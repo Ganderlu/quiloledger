@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
@@ -72,11 +72,12 @@ export default function ProfilePage() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [checking, setChecking] = useState(true);
+  const signingOutRef = useRef(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (!currentUser) {
-        router.replace("/login");
+        router.replace(signingOutRef.current ? "/welcome" : "/login");
         return;
       }
       setUser(currentUser);
@@ -86,8 +87,9 @@ export default function ProfilePage() {
   }, [router]);
 
   async function handleSignOut() {
+    signingOutRef.current = true;
     await signOut(auth);
-    router.replace("/login");
+    router.replace("/welcome");
   }
 
   if (checking || !user) {

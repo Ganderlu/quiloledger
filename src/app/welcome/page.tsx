@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { FestiveLights } from "../_components/ChristmasDecorations";
 
 const slides = [
   {
@@ -132,22 +134,13 @@ function WelcomeMark({ name }: { name: (typeof slides)[number]["icon"] }) {
 
 function BrandMark() {
   return (
-    <div className="relative grid h-20 w-20 place-items-center text-cyan-400">
-      <span className="absolute left-0 top-2 h-3 w-3 rounded-full bg-cyan-400" />
-      <span className="absolute bottom-1 left-1 h-3 w-3 rounded-full bg-cyan-400" />
-      <span className="absolute right-0 top-0 h-3 w-3 rounded-full bg-cyan-400" />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 64 64"
-        className="h-16 w-16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="7"
-        strokeLinecap="square"
-      >
-        <path d="M43 16a22 22 0 0 0-30 30M21 48a22 22 0 0 0 30-30" />
-      </svg>
-    </div>
+    <Image
+      src="/quilox.png"
+      alt="QuiloxWallet"
+      width={80}
+      height={80}
+      className="h-20 w-20 rounded-2xl object-cover"
+    />
   );
 }
 
@@ -179,6 +172,10 @@ export default function WelcomePage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(32,92,180,.16),transparent_50%)]"
       />
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20">
+        <FestiveLights />
+      </div>
 
       {choosing ? (
         <button

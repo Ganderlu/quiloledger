@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,6 +12,7 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import AdminIcon, { type AdminIconName } from "./_components/AdminIcon";
+import { FestiveLights } from "../_components/ChristmasDecorations";
 import { ADMIN_REFRESH_EVENT, initials } from "./_lib/admin-client";
 
 type NavItem = {
@@ -300,9 +302,13 @@ export default function AdminLayout({
     <div className="qlx-admin min-h-screen bg-[#f4f7fb] text-[#172334]">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col bg-[#111f2d] text-white md:flex">
         <div className="flex h-[76px] items-center gap-3 border-b border-white/10 px-6">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#1c3850] text-[#77c7bd]">
-            <AdminIcon name="shield" className="h-5 w-5" />
-          </span>
+          <Image
+            src="/quilox.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-xl object-cover"
+          />
           <div>
             <p className="text-sm font-bold tracking-wide">QuiloxWallet</p>
             <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[.17em] text-slate-400">
@@ -362,6 +368,7 @@ export default function AdminLayout({
 
       <div className="md:ml-[252px]">
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+          <FestiveLights />
           <div className="mx-auto flex min-h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-9">
             <div className="min-w-0">
               <div className="flex items-center gap-2 md:hidden">

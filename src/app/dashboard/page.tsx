@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,14 +13,14 @@ import {
   MobileWalletNav,
 } from "../_components/WalletNavigation";
 import { MobileSettingsSheet } from "../_components/SettingsPanel";
-import {
-  BuyCryptoModal,
-  type PurchaseCompletion,
-} from "../_components/BuyCryptoModal";
+import { BuyCryptoModal } from "../_components/BuyCryptoModal";
 import {
   WalletConnectModal,
   type WalletConnection,
 } from "../_components/WalletConnectModal";
+import { FestiveGreetingModal } from "../_components/FestiveGreetingModal";
+import { InAppPaymentsNotice } from "../_components/InAppPaymentsNotice";
+import { FestiveLights } from "../_components/ChristmasDecorations";
 import {
   formatMarketPrice,
   type MarketCoin,
@@ -192,17 +193,19 @@ export default function DashboardPage() {
   const [totalValueCurrency, setTotalValueCurrency] = useState<string | null>(
     null,
   );
-  const [notice, setNotice] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<WalletNotification[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [greetingOpen, setGreetingOpen] = useState(false);
+  const [noticeOpen, setNoticeOpen] = useState(false);
   const [walletConnectOpen, setWalletConnectOpen] = useState(false);
   const [buyCryptoOpen, setBuyCryptoOpen] = useState(false);
   const [buyAssetSymbol, setBuyAssetSymbol] = useState("");
   const [walletConnection, setWalletConnection] =
     useState<WalletConnection | null>(null);
   const lastNotifiedWallet = useRef("");
+  const noticeTimerRef = useRef<number | null>(null);
   const [currency, setCurrency] = useState<WalletCurrency>("NGN");
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const closeWalletConnect = useCallback(() => setWalletConnectOpen(false), []);
@@ -224,45 +227,12 @@ export default function DashboardPage() {
     [],
   );
 
-  function showNotice(message: string) {
-    setNotice(message);
-    window.setTimeout(() => setNotice(""), 2800);
-  }
-
   useEffect(() => {
     const requestedBuy = new URLSearchParams(window.location.search).get("buy");
     if (!requestedBuy) return;
     setBuyAssetSymbol(requestedBuy.toUpperCase());
     setBuyCryptoOpen(true);
   }, []);
-
-  async function handlePurchaseCompleted(purchase: PurchaseCompletion) {
-    let saved = false;
-    try {
-      if (!user) throw new Error("Please sign in to save this purchase.");
-      const token = await user.getIdToken();
-      const response = await fetch("/api/wallet/transactions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(purchase),
-      });
-      if (!response.ok) throw new Error("Purchase history could not be saved.");
-      saved = true;
-    } catch {}
-
-    const message = saved
-      ? "MoonPay reported the purchase complete and saved its transaction details. This report is not independently provider-verified; check your wallet for the deposit."
-      : "MoonPay reported the purchase complete, but its details could not be saved to account history. Check your wallet for the deposit.";
-    addWalletNotification({
-      title: "Purchase completed",
-      message,
-      tone: saved ? "success" : "warning",
-    });
-    showNotice(message);
-  }
 
   const unreadCount = notifications.filter((item) => !item.read).length;
 
@@ -305,10 +275,12 @@ export default function DashboardPage() {
     }
   }
 
+  const signingOutRef = useRef(false);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (!currentUser) {
-        router.replace("/login");
+        router.replace(signingOutRef.current ? "/welcome" : "/login");
         return;
       }
       setUser(currentUser);
@@ -316,6 +288,26 @@ export default function DashboardPage() {
     });
     return () => unsubscribe();
   }, [router]);
+
+  // Show the festive greeting once, right after the user signs in.
+  useEffect(() => {
+    if (!user) return;
+    try {
+      if (window.sessionStorage.getItem("qlx-festive-greeting") === "1") {
+        window.sessionStorage.removeItem("qlx-festive-greeting");
+        setGreetingOpen(true);
+      }
+    } catch {}
+  }, [user]);
+
+  // Clear the pending "in-app payments" notice timer on unmount.
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -453,8 +445,9 @@ export default function DashboardPage() {
   }
 
   async function handleSignOut() {
+    signingOutRef.current = true;
     await signOut(auth);
-    router.replace("/login");
+    router.replace("/welcome");
   }
 
   function refreshMarket() {
@@ -473,6 +466,7 @@ export default function DashboardPage() {
   return (
     <div className="qlx-wallet-app min-h-screen flex-1 bg-[#f7f8fa] text-[#25282d] dark:bg-black dark:text-[#e9eef0]">
       <header className="sticky top-0 z-30 border-b border-[#eceef1] bg-white/95 backdrop-blur dark:border-[#1a1a1a] dark:bg-[#0a0a0a]/95">
+        <FestiveLights />
         {/* Mobile brand strip */}
         <div className="flex items-center gap-3 px-4 pt-3 pb-2 md:hidden">
           <Link
@@ -480,22 +474,13 @@ export default function DashboardPage() {
             aria-label="QuiloxWallet home"
             className="flex shrink-0 items-center gap-3"
           >
-            <span
-              aria-hidden="true"
-              className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white shadow-[0_4px_14px_rgba(34,211,238,0.35)]"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-              >
-                <path
-                  d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </span>
+            <Image
+              src="/quilox.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-xl object-cover shadow-[0_4px_14px_rgba(34,211,238,0.35)]"
+            />
             <span className="flex flex-col leading-tight">
               <span className="text-[17px] font-extrabold tracking-tight text-cyan-500">
                 QuiloxWallet App
@@ -635,22 +620,13 @@ export default function DashboardPage() {
             className="flex shrink-0 items-center gap-2.5"
             aria-label="QuiloxWallet home"
           >
-            <span
-              aria-hidden="true"
-              className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 text-white"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-              >
-                <path
-                  d="M12 2L20 6V12C20 17 16.4 20.8 12 22C7.6 20.8 4 17 4 12V6L12 2Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </span>
+            <Image
+              src="/quilox.png"
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-cover"
+            />
             <span className="text-[22px] font-extrabold tracking-tight text-cyan-500">
               QuiloxWallet
             </span>
@@ -788,7 +764,7 @@ export default function DashboardPage() {
         <DesktopWalletSidebar active="Buy crypto" />
       </header>
 
-      <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-3 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10">
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-28 pt-3 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10">
         <div className="mb-6 hidden items-end justify-between sm:flex">
           <div>
             <p className="text-sm font-medium text-[#777e87]">
@@ -933,7 +909,7 @@ export default function DashboardPage() {
                   Buy Crypto
                 </span>
                 <span className="mt-1 block text-[10px] leading-[1.35] text-[#6b7680] sm:text-sm sm:leading-5 dark:text-[#aeb6bd]">
-                  Get a live quote and continue through MoonPay checkout.
+                  Choose a coin and pay securely via instant bank transfer.
                 </span>
                 <span className="mt-1.5 block text-[11px] font-medium text-[#0877d1] sm:mt-2 sm:text-sm">
                   Buy Now →
@@ -1137,15 +1113,6 @@ export default function DashboardPage() {
         </section>
       </main>
 
-      {notice ? (
-        <div
-          role="status"
-          className="fixed left-1/2 top-[68px] z-50 -translate-x-1/2 rounded-full bg-[#20252b] px-4 py-2.5 text-xs font-medium text-white shadow-lg sm:top-auto sm:bottom-20"
-        >
-          {notice}
-        </div>
-      ) : null}
-
       {settingsOpen && user ? (
         <MobileSettingsSheet
           user={user}
@@ -1167,9 +1134,29 @@ export default function DashboardPage() {
         onClose={closeBuyCrypto}
         currency={currency}
         coins={coins}
-        walletConnection={walletConnection}
         initialAssetSymbol={buyAssetSymbol}
-        onPurchaseCompleted={handlePurchaseCompleted}
+      />
+
+      <FestiveGreetingModal
+        open={greetingOpen}
+        onClose={() => {
+          setGreetingOpen(false);
+          // Let the greeting close first, then reveal the important notice
+          // after a short 3 second pause.
+          if (noticeTimerRef.current !== null) {
+            window.clearTimeout(noticeTimerRef.current);
+          }
+          noticeTimerRef.current = window.setTimeout(() => {
+            noticeTimerRef.current = null;
+            setNoticeOpen(true);
+          }, 3000);
+        }}
+        name={user?.displayName || user?.email?.split("@")[0]}
+      />
+
+      <InAppPaymentsNotice
+        open={noticeOpen}
+        onClose={() => setNoticeOpen(false)}
       />
 
       <MobileWalletNav active="Home" />
