@@ -4,11 +4,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  type AuthError,
-} from "firebase/auth";
+import { signInWithEmailAndPassword, type AuthError } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { FestiveLights } from "../_components/ChristmasDecorations";
 
@@ -130,19 +126,26 @@ export default function LoginPage() {
 
     setSendingReset(true);
     try {
-      await sendPasswordResetEmail(auth, email.trim());
+      const response = await fetch("/api/auth/password-reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+
+      if (!response.ok) {
+        setError(
+          response.status === 400
+            ? "Please enter a valid email address."
+            : "We couldn't send a reset link right now. Please try again.",
+        );
+        return;
+      }
+
       setNotice(
         "If an account matches that email, a password reset link is on its way.",
       );
-    } catch (err) {
-      const authError = err as AuthError;
-      setError(
-        authError.code === "auth/invalid-email"
-          ? "Please enter a valid email address."
-          : authError.code === "auth/too-many-requests"
-            ? "Too many requests. Please wait a moment and try again."
-            : "We couldn't send a reset link right now. Please try again.",
-      );
+    } catch {
+      setError("We couldn't send a reset link right now. Please try again.");
     } finally {
       setSendingReset(false);
     }

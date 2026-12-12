@@ -196,19 +196,19 @@ const dropdowns = {
     {
       label: "Explore features",
       description: "See what QuiloxWallet offers",
-      href: "#features",
+      href: "/features",
       icon: "features" as const,
     },
     {
       label: "Security",
       description: "Account and wallet protection",
-      href: "#about",
+      href: "/features/security",
       icon: "shield" as const,
     },
     {
       label: "Product overview",
       description: "Learn about QuiloxWallet",
-      href: "#about",
+      href: "/features/product-overview",
       icon: "explorer" as const,
     },
   ],
@@ -408,13 +408,13 @@ export function SiteHeader() {
             <span>Explorer</span>
           </Link>
 
-          <a
-            href="#about"
+          <Link
+            href="/about"
             className={`inline-flex h-10 shrink-0 items-center gap-1 rounded-full px-1.5 transition-colors hover:bg-white/10 xl:gap-2 xl:px-3 ${navLink}`}
           >
             <HeaderIcon name="about" />
             <span>About Us</span>
-          </a>
+          </Link>
 
           <div className="relative">
             <button

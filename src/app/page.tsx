@@ -23,7 +23,7 @@ export default function Home() {
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a
-                href="/dashboard"
+                href="/welcome"
                 className="group inline-flex items-center gap-3 rounded-full border border-white/30 px-5 py-3 text-left text-white transition-colors hover:bg-white/10"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-blue-600 text-white group-hover:bg-blue-700">
@@ -56,7 +56,7 @@ export default function Home() {
               </a>
 
               <a
-                href="/dashboard"
+                href="/welcome"
                 className="group inline-flex items-center gap-3 rounded-full border border-white/30 px-5 py-3 text-left text-white transition-colors hover:bg-white/10"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-blue-600 text-white group-hover:bg-blue-700">
@@ -722,7 +722,7 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="/receive"
+                    href="/welcome"
                     className="mt-7 inline-flex h-12 items-center justify-center rounded-full border border-blue-600 px-8 text-sm font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-300 dark:hover:bg-white/10"
                   >
                     Get started with deposits
@@ -1167,7 +1167,7 @@ export default function Home() {
                   <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
                     <li>
                       <a
-                        href="/dashboard"
+                        href="/welcome"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Mobile App
@@ -1175,7 +1175,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="/dashboard"
+                        href="/welcome"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Browser Extension
@@ -1183,7 +1183,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="/receive"
+                        href="/features/receive"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Receive
@@ -1191,7 +1191,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="/send"
+                        href="/features/send"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Send
@@ -1206,7 +1206,7 @@ export default function Home() {
                   <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
                     <li>
                       <a
-                        href="#markets"
+                        href="/features/markets"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Markets
@@ -1214,7 +1214,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="#features"
+                        href="/features/security"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Security
@@ -1222,7 +1222,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="#features"
+                        href="/features/swaps"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Swaps
@@ -1230,7 +1230,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="#features"
+                        href="/features/staking"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Staking
@@ -1253,7 +1253,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="#build"
+                        href="/features/wallet-core"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Wallet Core
@@ -1261,7 +1261,7 @@ export default function Home() {
                     </li>
                     <li>
                       <a
-                        href="#build"
+                        href="/features/submit-dapp"
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         Submit dApp

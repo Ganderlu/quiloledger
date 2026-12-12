@@ -409,6 +409,26 @@ export default function ContactPage() {
           <aside className="space-y-4">
             <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                <ContactIcon name="mail" />
+              </span>
+              <h3 className="mt-4 text-base font-semibold text-zinc-950 dark:text-white">
+                Email us directly
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                Prefer email? Reach the team at the address below and we will get
+                back to you.
+              </p>
+              <a
+                href="mailto:pilo4851@gmail.com"
+                className="mt-4 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-blue-700 transition hover:gap-2.5 dark:text-blue-300"
+              >
+                pilo4851@gmail.com
+                <ContactIcon name="arrow" className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
                 <ContactIcon name="book" />
               </span>
               <h3 className="mt-4 text-base font-semibold text-zinc-950 dark:text-white">

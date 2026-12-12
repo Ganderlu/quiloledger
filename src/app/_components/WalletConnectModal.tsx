@@ -736,7 +736,7 @@ export function WalletConnectModal({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-[#07131a]/65 p-0 backdrop-blur-md sm:items-center sm:p-5"
+      className="fixed inset-0 z-[80] flex items-stretch justify-center bg-[#07131a]/65 backdrop-blur-md sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -745,10 +745,9 @@ export function WalletConnectModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="wallet-modal-title"
-        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[26px] border border-white/70 bg-white shadow-[0_28px_100px_rgba(0,0,0,.35)] sm:rounded-[26px] dark:border-[#262626] dark:bg-[#090b0d]"
+        className="flex h-full w-full flex-col overflow-hidden border border-white/70 bg-white shadow-[0_28px_100px_rgba(0,0,0,.35)] sm:h-auto sm:max-h-[92dvh] sm:max-w-md sm:rounded-[26px] dark:border-[#262626] dark:bg-[#090b0d]"
       >
-        <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-[#dfe4e7] sm:hidden" />
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#edf0f2] px-5 pb-4 pt-4 dark:border-[#20262b] sm:px-6 sm:pt-6">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#edf0f2] px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] dark:border-[#20262b] sm:px-6 sm:pb-4 sm:pt-6">
           <div className="min-w-0">
             <h2
               id="wallet-modal-title"
@@ -778,7 +777,7 @@ export function WalletConnectModal({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pb-6">
           {connection ? (
             <div className="rounded-2xl border border-[#e5ebed] bg-[#f8fafb] p-4 dark:border-[#262626] dark:bg-[#0a0a0a]">
               <div className="flex items-center justify-between gap-3">

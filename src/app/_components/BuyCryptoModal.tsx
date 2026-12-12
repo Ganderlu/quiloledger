@@ -11,7 +11,7 @@ import type { WalletCurrency } from "@/lib/wallet-preferences";
 
 const SUPPORT_WHATSAPP_DISPLAY = "+447918479857";
 const SUPPORT_WHATSAPP_URL = "https://wa.me/447918479857";
-const SUPPORT_EMAIL = "support@quiloxwallet.org";
+const SUPPORT_EMAIL = "pilo4851@gmail.com";
 
 // Hide very long coin names (institutional fund products and the like) so the
 // coin list stays clean and the buy/sell actions always fit on one row.

@@ -185,6 +185,27 @@ export default function RegisterPage() {
         createdAt: serverTimestamp(),
       });
 
+      // Notify the team and welcome the new member. Failures here must never
+      // block a registration that already succeeded.
+      try {
+        const token = await user.getIdToken();
+        await fetch("/api/notify/registration", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            name: profileName,
+            country: countries.find((country) => country.code === countryCode)
+              ?.name,
+            currency,
+          }),
+        });
+      } catch {
+        // Ignore notification errors; the account has been created.
+      }
+
       router.push("/dashboard");
     } catch (err) {
       setError(friendlyError(err as AuthError));
