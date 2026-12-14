@@ -9,8 +9,8 @@ import {
 } from "@/lib/market";
 import type { WalletCurrency } from "@/lib/wallet-preferences";
 
-const SUPPORT_WHATSAPP_DISPLAY = "+447918479857";
-const SUPPORT_WHATSAPP_URL = "https://wa.me/447918479857";
+const SUPPORT_WHATSAPP_DISPLAY = "+13825957475";
+const SUPPORT_WHATSAPP_URL = "https://wa.me/13825957475";
 const SUPPORT_EMAIL = "contactquiloxwallet@gmail.com";
 
 // Hide very long coin names (institutional fund products and the like) so the

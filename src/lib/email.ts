@@ -6,8 +6,8 @@ const DEFAULT_FROM = "QuiloxWallet <noreply@inbound.quiloxwallet.org>";
 const DEFAULT_OWNER_EMAIL = "contactquiloxwallet@gmail.com";
 
 const SUPPORT_EMAIL = "contactquiloxwallet@gmail.com";
-const SUPPORT_WHATSAPP_DISPLAY = "+44 7918 479857";
-const SUPPORT_WHATSAPP_URL = "https://wa.me/447918479857";
+const SUPPORT_WHATSAPP_DISPLAY = "+1 382 595 7475";
+const SUPPORT_WHATSAPP_URL = "https://wa.me/13825957475";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.quiloxwallet.org"

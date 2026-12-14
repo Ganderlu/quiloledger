@@ -4,6 +4,7 @@ import { SiteHeader } from "./_components/SiteHeader";
 import { FestiveSnow } from "./_components/ChristmasDecorations";
 import { cookies } from "next/headers";
 import TawkToChat from "./_components/TawkToChat";
+import WhatsAppSupport from "./_components/WhatsAppSupport";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +43,7 @@ export default async function RootLayout({
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
         <TawkToChat />
+        <WhatsAppSupport />
       </body>
     </html>
   );
