@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { useAdminStatus } from "@/lib/use-admin-status";
 import { FestiveLights } from "./ChristmasDecorations";
 import {
   getWalletNotifications,
@@ -138,6 +139,13 @@ function NavIcon({ name }: { name: string }) {
           <path d="M3 10h18m-14 5h4" />
         </svg>
       );
+    case "shield":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -171,6 +179,7 @@ export function DesktopWalletNav({ active }: { active: string }) {
 }
 
 export function DesktopWalletSidebar({ active }: { active: string }) {
+  const isAdmin = useAdminStatus();
   return (
     <aside className="fixed inset-y-[64px] left-0 z-20 hidden w-[248px] border-r border-[#e8ecef] bg-white px-4 py-6 lg:block dark:border-[#1a1a1a] dark:bg-black">
       <nav aria-label="Main navigation" className="space-y-1">
@@ -194,6 +203,42 @@ export function DesktopWalletSidebar({ active }: { active: string }) {
           );
         })}
       </nav>
+
+      {isAdmin ? (
+        <div className="mt-6 border-t border-[#eef1f4] pt-5 dark:border-[#1a1a1a]">
+          <p className="px-1 pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#9aa1a9] dark:text-[#6b737a]">
+            Management
+          </p>
+          <Link
+            href="/admin"
+            className="group flex items-center gap-3 rounded-2xl bg-[#0f1c28] px-3.5 py-3 text-white shadow-[0_10px_26px_rgba(15,28,40,0.20)] transition hover:bg-[#16283a] active:scale-[.99]"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-cyan-300">
+              <NavIcon name="shield" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-semibold">
+                Admin panel
+              </span>
+              <span className="mt-0.5 block text-[10px] text-white/55">
+                Manage the platform
+              </span>
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4 shrink-0 text-white/45 transition group-hover:translate-x-0.5"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </Link>
+        </div>
+      ) : null}
     </aside>
   );
 }

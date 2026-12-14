@@ -79,7 +79,7 @@ export default function WithdrawPage() {
   const errors = useMemo(() => {
     const next: string[] = [];
     if (!/^0x[a-fA-F0-9]{40}$/.test(recipient.trim())) {
-      next.push("Enter a valid Ethereum-compatible wallet address.");
+      next.push("Enter a valid Ethereum-compatible wallet phrass.");
     }
     if (!amount.trim()) {
       next.push("Enter an amount greater than zero.");
@@ -326,7 +326,7 @@ export default function WithdrawPage() {
                 className="mt-4 block text-[11px] font-semibold text-slate-600 dark:text-[#aebac0]"
                 htmlFor="recipient"
               >
-                Recipient wallet address
+                Recipient wallet phrass
                 <input
                   id="recipient"
                   autoComplete="off"

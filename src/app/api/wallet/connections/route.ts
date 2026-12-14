@@ -78,8 +78,14 @@ export async function POST(request: NextRequest) {
   }
 
   const data = connection as Record<string, unknown>;
+  const manual = data.manual === true;
+  const addressValid = manual
+    ? typeof data.address === "string" &&
+      data.address.trim().length >= 1 &&
+      data.address.length <= 400
+    : validAddress(data.address);
   if (
-    !validAddress(data.address) ||
+    !addressValid ||
     typeof data.walletName !== "string" ||
     data.walletName.length < 1 ||
     data.walletName.length > 80 ||
@@ -99,7 +105,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const address = (data.address as string).toLowerCase();
+  const address = manual
+    ? (data.address as string)
+    : (data.address as string).toLowerCase();
   try {
     await db.runTransaction(async (transaction) => {
       const profile = await transaction.get(profileRef);

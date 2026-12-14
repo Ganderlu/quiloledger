@@ -50,7 +50,7 @@ export function Panel({
 }) {
   return (
     <section
-      className={`overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_30px_rgba(20,38,61,.035)] ${className}`}
+      className={`overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,.04),0_14px_40px_-24px_rgba(16,24,40,.28)] ring-1 ring-slate-900/[.02] ${className}`}
     >
       {children}
     </section>
@@ -69,7 +69,9 @@ export function PanelHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
       <div className="min-w-0">
-        <h2 className="text-sm font-bold text-slate-900">{title}</h2>
+        <h2 className="text-sm font-bold tracking-tight text-slate-900">
+          {title}
+        </h2>
         {description ? (
           <p className="mt-1 text-[11px] text-slate-500">{description}</p>
         ) : null}
@@ -94,16 +96,18 @@ export function StatCard({
 }) {
   const styles = toneStyles[tone];
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(20,38,61,.035)]">
+    <article className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_14px_40px_-24px_rgba(16,24,40,.28)] ring-1 ring-slate-900/[.02] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(16,24,40,.05),0_22px_50px_-24px_rgba(16,24,40,.34)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-slate-500">{label}</p>
-          <p className="mt-3 truncate text-3xl font-bold tracking-tight text-slate-900">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            {label}
+          </p>
+          <p className="mt-3 truncate text-[28px] font-bold leading-none tracking-tight text-slate-900">
             {value}
           </p>
         </div>
         <span
-          className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${styles.bg} ${styles.text}`}
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ring-1 ring-inset ring-black/[.04] transition group-hover:scale-[1.04] ${styles.bg} ${styles.text}`}
         >
           <AdminIcon name={icon} className="h-5 w-5" />
         </span>
@@ -125,7 +129,7 @@ export function StatusPill({
   const styles = toneStyles[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold capitalize ${styles.bg} ${styles.text}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold capitalize ring-1 ring-inset ring-black/[.04] ${styles.bg} ${styles.text}`}
     >
       {withDot ? (
         <span className={`h-1.5 w-1.5 rounded-full ${styles.dot}`} />

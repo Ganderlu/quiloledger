@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { useAdminStatus } from "@/lib/use-admin-status";
 import { CoinLogo } from "../_components/CoinLogo";
 import {
   desktopNavLinks,
@@ -161,6 +162,13 @@ function Icon({
           <path d="M20 6 9 17l-5-5" />
         </svg>
       );
+    case "shield":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
     case "chevron-right":
       return (
         <svg {...props}>
@@ -180,6 +188,7 @@ function Icon({
 
 export default function DashboardPage() {
   const router = useRouter();
+  const isAdmin = useAdminStatus();
   const [user, setUser] = useState<User | null>(null);
   const [checking, setChecking] = useState(true);
   const [search, setSearch] = useState("");
@@ -977,6 +986,26 @@ export default function DashboardPage() {
             </button>
           </aside>
         </div>
+
+        {isAdmin ? (
+          <Link
+            href="/admin"
+            className="group mt-4 flex items-center gap-3.5 rounded-2xl bg-[#0f1c28] p-4 text-white shadow-[0_12px_30px_rgba(15,28,40,0.22)] transition hover:bg-[#16283a] active:scale-[.99] lg:hidden"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-cyan-300">
+              <Icon name="shield" className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">Admin panel</span>
+              <span className="mt-0.5 block text-[11px] text-white/60">
+                Manage users, deposits and platform settings
+              </span>
+            </span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-white/70 transition group-hover:translate-x-0.5">
+              <Icon name="chevron-right" className="h-4 w-4" />
+            </span>
+          </Link>
+        ) : null}
 
         <section className="mt-4 overflow-hidden rounded-t-[18px] bg-white sm:mt-6 sm:rounded-2xl sm:border sm:border-[#eceef1] sm:shadow-[0_8px_26px_rgba(25,36,50,0.035)] dark:bg-black dark:sm:border-[#293238]">
           <div className="flex justify-center pt-2 sm:hidden">

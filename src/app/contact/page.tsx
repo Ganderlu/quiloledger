@@ -138,7 +138,8 @@ export default function ContactPage() {
       next.topic = "Please choose a topic.";
     }
     if (message.trim().length < 10) {
-      next.message = "Please add a little more detail (at least 10 characters).";
+      next.message =
+        "Please add a little more detail (at least 10 characters).";
     }
 
     return next;
@@ -154,16 +155,37 @@ export default function ContactPage() {
 
     setSubmitting(true);
     try {
+      const trimmedName = name.trim();
+      const trimmedEmail = email.trim();
+      const trimmedMessage = message.trim();
+
       const docRef = await addDoc(collection(db, "contactMessages"), {
-        name: name.trim(),
-        email: email.trim(),
+        name: trimmedName,
+        email: trimmedEmail,
         topic,
-        message: message.trim(),
+        message: trimmedMessage,
         userId: user?.uid ?? null,
         createdAt: serverTimestamp(),
       });
 
-      setReference(docRef.id.slice(0, 8).toUpperCase());
+      const nextReference = docRef.id.slice(0, 8).toUpperCase();
+      setReference(nextReference);
+
+      // Notify the team by email; a failed notification should not block the
+      // visitor, since their message is already saved.
+      void fetch("/api/notify/contact-message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          topic,
+          message: trimmedMessage,
+          reference: nextReference,
+          uid: user?.uid ?? null,
+        }),
+      }).catch(() => {});
+
       setName(user?.displayName ?? "");
       setEmail(user?.email ?? "");
       setTopic("");
@@ -217,8 +239,8 @@ export default function ContactPage() {
                   Your message has been sent
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
-                  Thank you for reaching out. Our team reviews every message, and
-                  we will follow up using the email address you provided.
+                  Thank you for reaching out. Our team reviews every message,
+                  and we will follow up using the email address you provided.
                 </p>
                 <dl className="mt-6 w-full rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
                   <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -254,7 +276,11 @@ export default function ContactPage() {
                   Fields marked with an asterisk are required.
                 </p>
 
-                <form onSubmit={handleSubmit} noValidate className="mt-7 grid gap-5">
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="mt-7 grid gap-5"
+                >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -329,9 +355,7 @@ export default function ContactPage() {
                       onChange={(event) => setTopic(event.target.value)}
                       aria-invalid={Boolean(errors.topic)}
                       className={`mt-2 ${inputClass} appearance-none ${
-                        topic
-                          ? ""
-                          : "text-zinc-400 dark:text-zinc-500"
+                        topic ? "" : "text-zinc-400 dark:text-zinc-500"
                       } ${
                         errors.topic
                           ? "border-red-300 focus:border-red-400 focus:ring-red-500/10 dark:border-red-500/50"
@@ -415,14 +439,14 @@ export default function ContactPage() {
                 Email us directly
               </h3>
               <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                Prefer email? Reach the team at the address below and we will get
-                back to you.
+                Prefer email? Reach the team at the address below and we will
+                get back to you.
               </p>
               <a
-                href="mailto:pilo4851@gmail.com"
+                href="mailto:contactquiloxwallet@gmail.com"
                 className="mt-4 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-blue-700 transition hover:gap-2.5 dark:text-blue-300"
               >
-                pilo4851@gmail.com
+                contactquiloxwallet@gmail.com
                 <ContactIcon name="arrow" className="h-4 w-4 shrink-0" />
               </a>
             </div>

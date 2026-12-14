@@ -43,7 +43,7 @@ export default function SendPage() {
   const errors = useMemo(() => {
     const next: string[] = [];
     if (!/^0x[a-fA-F0-9]{40}$/.test(recipient.trim())) {
-      next.push("Enter a valid Ethereum-compatible wallet address.");
+      next.push("Enter a valid Ethereum-compatible wallet phrass.");
     }
     if (!amount.trim()) {
       next.push("Enter an amount greater than zero.");

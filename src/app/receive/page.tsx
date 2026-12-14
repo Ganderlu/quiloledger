@@ -327,7 +327,7 @@ export default function ReceivePage() {
               <>
                 <div className="mt-4 rounded-xl border border-[#3a474f] bg-[#202930] p-3">
                   <p className="text-[10px] font-semibold text-[#8998a1]">
-                    Your connected wallet address
+                    Your connected wallet phrass
                   </p>
                   <p className="mt-1 break-all font-mono text-xs text-white">
                     {walletConnection.address}

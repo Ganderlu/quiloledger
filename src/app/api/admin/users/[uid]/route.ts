@@ -9,6 +9,49 @@ import {
 
 export const runtime = "nodejs";
 
+const MAX_REASON = 300;
+const AUDIT_COLLECTION = "adminAuditLog";
+
+type AdminIdentity = { uid: string; email: string };
+
+function readText(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+/** Returns a trimmed reason when it is valid (3–300 chars), otherwise "". */
+function readReason(value: unknown) {
+  const reason = readText(value, MAX_REASON);
+  return reason.length >= 3 ? reason : "";
+}
+
+async function recordAudit(
+  db: ReturnType<typeof getFirebaseAdminServices>["db"],
+  uid: string,
+  admin: AdminIdentity,
+  entry: {
+    action: string;
+    entity: "profile" | "wallet";
+    summary: string;
+    reason: string;
+    changes?: Record<string, { from: string; to: string }>;
+  },
+) {
+  await db
+    .collection("users")
+    .doc(uid)
+    .collection(AUDIT_COLLECTION)
+    .add({
+      action: entry.action,
+      entity: entry.entity,
+      summary: entry.summary,
+      reason: entry.reason,
+      changes: entry.changes ?? null,
+      adminUid: admin.uid,
+      adminEmail: admin.email,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+}
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ uid: string }> },
@@ -54,6 +97,7 @@ export async function GET(
       tradeDocs,
       transactionDocs,
       adjustmentsDocs,
+      auditDocs,
     ] = await Promise.all([
       userRef.collection("depositRequests").count().get(),
       userRef.collection("tradeHistory").count().get(),
@@ -78,6 +122,11 @@ export async function GET(
         .collection("adminBalanceAdjustments")
         .orderBy("createdAt", "desc")
         .limit(5)
+        .get(),
+      userRef
+        .collection(AUDIT_COLLECTION)
+        .orderBy("createdAt", "desc")
+        .limit(10)
         .get(),
     ]);
 
@@ -305,6 +354,18 @@ export async function GET(
             createdAt: timestampToMillis(data.createdAt),
           };
         }),
+        auditLog: auditDocs.docs.map((document) => {
+          const data = document.data();
+          return {
+            id: document.id,
+            action: typeof data.action === "string" ? data.action : "",
+            summary: typeof data.summary === "string" ? data.summary : "",
+            reason: typeof data.reason === "string" ? data.reason : "",
+            adminEmail:
+              typeof data.adminEmail === "string" ? data.adminEmail : "",
+            createdAt: timestampToMillis(data.createdAt),
+          };
+        }),
       },
       { headers: { "Cache-Control": "no-store" } },
     );
@@ -339,24 +400,50 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid user." }, { status: 400 });
   }
 
-  let body: { direction?: unknown; amount?: unknown; reason?: unknown };
+  let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    body = (await request.json()) as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
+  const admin: AdminIdentity = {
+    uid: authorization.uid,
+    email: authorization.email,
+  };
+
+  switch (body.action) {
+    case "update-profile":
+      return updateProfile(admin, uid, body);
+    case "update-wallet":
+      return updateWallet(admin, uid, body);
+    case "clear-wallet":
+      return clearWallet(admin, uid, body);
+    case "adjust-balance":
+      return adjustBalance(admin, uid, body);
+    default:
+      return NextResponse.json(
+        { error: "Choose a valid user account action." },
+        { status: 400 },
+      );
+  }
+}
+
+async function adjustBalance(
+  admin: AdminIdentity,
+  uid: string,
+  body: Record<string, unknown>,
+) {
   const direction = body.direction;
   const amount = Number(body.amount);
-  const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+  const reason = readReason(body.reason);
   if (
     (direction !== "add" && direction !== "subtract") ||
     !Number.isFinite(amount) ||
     amount <= 0 ||
     amount > 1_000_000_000 ||
     Math.abs(Math.round(amount * 100) - amount * 100) > 0.000001 ||
-    reason.length < 3 ||
-    reason.length > 300
+    !reason
   ) {
     return NextResponse.json(
       { error: "Enter a valid amount and a reason (3–300 characters)." },
@@ -393,8 +480,8 @@ export async function PATCH(
         previousBalance,
         newBalance,
         reason,
-        adminUid: authorization.uid,
-        adminEmail: authorization.email,
+        adminUid: admin.uid,
+        adminEmail: admin.email,
         createdAt: FieldValue.serverTimestamp(),
       });
       return { previousBalance, newBalance, id: adjustmentRef.id };
@@ -417,7 +504,7 @@ export async function PATCH(
         previousBalance: result.previousBalance,
         newBalance: result.newBalance,
         reason,
-        adminEmail: authorization.email,
+        adminEmail: admin.email,
         createdAt: Date.now(),
       },
     });
@@ -433,6 +520,217 @@ export async function PATCH(
     }
     return NextResponse.json(
       { error: "Could not adjust this user’s total value. Please try again." },
+      { status: 503 },
+    );
+  }
+}
+
+async function updateProfile(
+  admin: AdminIdentity,
+  uid: string,
+  body: Record<string, unknown>,
+) {
+  const fullName = readText(body.fullName, 80);
+  const country = readText(body.country, 60);
+  const countryCode = readText(body.countryCode, 8);
+  const currency = readText(body.currency, 8);
+  const reason = readReason(body.reason);
+  if (fullName.length < 2) {
+    return NextResponse.json(
+      { error: "Enter the member’s full name." },
+      { status: 400 },
+    );
+  }
+  if (!reason) {
+    return NextResponse.json(
+      { error: "Add a short reason (3–300 characters)." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const { db } = getFirebaseAdminServices();
+    const userRef = db.collection("users").doc(uid);
+    const snapshot = await userRef.get();
+    const existing = snapshot.data() ?? {};
+    const changes: Record<string, { from: string; to: string }> = {};
+    const updates: Record<string, unknown> = {
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+    const fields: [string, string][] = [
+      ["fullName", fullName],
+      ["country", country],
+      ["countryCode", countryCode],
+      ["currency", currency],
+    ];
+    for (const [key, value] of fields) {
+      const previous = typeof existing[key] === "string" ? existing[key] : "";
+      if (previous !== value) changes[key] = { from: previous, to: value };
+      updates[key] = value;
+    }
+    if (!Object.keys(changes).length) {
+      return NextResponse.json(
+        { error: "There are no changes to save." },
+        { status: 400 },
+      );
+    }
+
+    await userRef.set(updates, { merge: true });
+    await recordAudit(db, uid, admin, {
+      action: "update-profile",
+      entity: "profile",
+      summary: `Updated profile (${Object.keys(changes).join(", ")})`,
+      reason,
+      changes,
+    });
+
+    return NextResponse.json({
+      uid,
+      profile: { fullName, country, countryCode, currency },
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "Could not update this profile. Please try again." },
+      { status: 503 },
+    );
+  }
+}
+
+async function updateWallet(
+  admin: AdminIdentity,
+  uid: string,
+  body: Record<string, unknown>,
+) {
+  const address = readText(body.address, 400);
+  const walletName = readText(body.walletName, 80);
+  const chainName = readText(body.chainName, 80);
+  const nativeSymbol = readText(body.nativeSymbol, 24);
+  const nativeBalance = readText(body.nativeBalance, 64);
+  const reason = readReason(body.reason);
+  if (!address) {
+    return NextResponse.json(
+      { error: "Enter the wallet address or note." },
+      { status: 400 },
+    );
+  }
+  if (!reason) {
+    return NextResponse.json(
+      { error: "Add a short reason (3–300 characters)." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const { db } = getFirebaseAdminServices();
+    const userRef = db.collection("users").doc(uid);
+    const snapshot = await userRef.get();
+    const current = snapshot.exists ? snapshot.get("connectedWallet") : null;
+    const existing =
+      current && typeof current === "object"
+        ? (current as Record<string, unknown>)
+        : null;
+    const previousAddress =
+      existing && typeof existing.address === "string" ? existing.address : "";
+
+    await userRef.set(
+      {
+        connectedWallet: {
+          address,
+          walletName:
+            walletName ||
+            (existing && typeof existing.walletName === "string"
+              ? existing.walletName
+              : "Wallet"),
+          chainName:
+            chainName ||
+            (existing && typeof existing.chainName === "string"
+              ? existing.chainName
+              : ""),
+          chainId:
+            existing && typeof existing.chainId === "string"
+              ? existing.chainId
+              : "",
+          nativeSymbol:
+            nativeSymbol ||
+            (existing && typeof existing.nativeSymbol === "string"
+              ? existing.nativeSymbol
+              : ""),
+          nativeBalance:
+            nativeBalance ||
+            (existing && typeof existing.nativeBalance === "string"
+              ? existing.nativeBalance
+              : ""),
+          manual: existing ? existing.manual === true : true,
+          linkedAt: existing?.linkedAt ?? FieldValue.serverTimestamp(),
+          lastSeenAt: FieldValue.serverTimestamp(),
+        },
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
+
+    await recordAudit(db, uid, admin, {
+      action: "update-wallet",
+      entity: "wallet",
+      summary: existing
+        ? "Updated the saved wallet details"
+        : "Added a wallet record",
+      reason,
+      changes: { address: { from: previousAddress, to: address } },
+    });
+
+    return NextResponse.json({ uid, updated: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Could not update this wallet. Please try again." },
+      { status: 503 },
+    );
+  }
+}
+
+async function clearWallet(
+  admin: AdminIdentity,
+  uid: string,
+  body: Record<string, unknown>,
+) {
+  const reason = readReason(body.reason);
+  if (!reason) {
+    return NextResponse.json(
+      { error: "Add a short reason (3–300 characters)." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const { db } = getFirebaseAdminServices();
+    const userRef = db.collection("users").doc(uid);
+    const snapshot = await userRef.get();
+    if (!snapshot.exists || !snapshot.get("connectedWallet")) {
+      return NextResponse.json(
+        { error: "This member has no saved wallet to clear." },
+        { status: 404 },
+      );
+    }
+
+    await userRef.set(
+      {
+        connectedWallet: FieldValue.delete(),
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
+
+    await recordAudit(db, uid, admin, {
+      action: "clear-wallet",
+      entity: "wallet",
+      summary: "Cleared the saved wallet record",
+      reason,
+    });
+
+    return NextResponse.json({ uid, cleared: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Could not clear this wallet. Please try again." },
       { status: 503 },
     );
   }

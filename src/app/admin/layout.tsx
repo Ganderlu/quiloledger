@@ -18,32 +18,87 @@ import { ADMIN_REFRESH_EVENT, initials } from "./_lib/admin-client";
 type NavItem = {
   href: string;
   label: string;
+  description: string;
   icon: AdminIconName;
   exact?: boolean;
 };
 
 const navigation: NavItem[] = [
-  { href: "/admin", label: "Overview", icon: "grid", exact: true },
-  { href: "/admin/users", label: "Users", icon: "users" },
-  { href: "/admin/deposits", label: "Deposits", icon: "download" },
-  { href: "/admin/transactions", label: "Transactions", icon: "activity" },
-  { href: "/admin/trades", label: "Trades", icon: "swap" },
-  { href: "/admin/cards", label: "Virtual cards", icon: "card" },
-  { href: "/admin/inbox", label: "Contact inbox", icon: "inbox" },
-  { href: "/admin/settings", label: "System", icon: "settings" },
+  {
+    href: "/admin",
+    label: "Overview",
+    description: "Live platform metrics and the latest activity",
+    icon: "grid",
+    exact: true,
+  },
+  {
+    href: "/admin/users",
+    label: "Users",
+    description: "Member accounts, balances and access controls",
+    icon: "users",
+  },
+  {
+    href: "/admin/deposits",
+    label: "Deposits",
+    description: "Review and approve crypto deposit requests",
+    icon: "download",
+  },
+  {
+    href: "/admin/transactions",
+    label: "Transactions",
+    description: "Buys, sends and receives across member wallets",
+    icon: "activity",
+  },
+  {
+    href: "/admin/trades",
+    label: "Trades",
+    description: "Swaps and sells executed across networks",
+    icon: "swap",
+  },
+  {
+    href: "/admin/cards",
+    label: "Virtual cards",
+    description: "Issue, freeze and manage member cards",
+    icon: "card",
+  },
+  {
+    href: "/admin/inbox",
+    label: "Contact inbox",
+    description: "Messages submitted through the public contact form",
+    icon: "inbox",
+  },
+  {
+    href: "/admin/settings",
+    label: "System",
+    description: "Service readiness and operational settings",
+    icon: "settings",
+  },
 ];
 
-function titleForPath(pathname: string) {
-  const match = [...navigation]
+function matchForPath(pathname: string) {
+  return [...navigation]
     .sort((a, b) => b.href.length - a.href.length)
     .find((item) =>
       item.exact ? pathname === item.href : pathname.startsWith(item.href),
     );
+}
+
+function titleForPath(pathname: string) {
+  const match = matchForPath(pathname);
   if (!match) return "Admin console";
   if (match.href === "/admin/users" && pathname !== "/admin/users") {
     return "User profile";
   }
   return match.label;
+}
+
+function descriptionForPath(pathname: string) {
+  const match = matchForPath(pathname);
+  if (!match) return "Manage the QuiloxWallet platform.";
+  if (match.href === "/admin/users" && pathname !== "/admin/users") {
+    return "Full member record, balances and recent activity";
+  }
+  return match.description;
 }
 
 export default function AdminLayout({
@@ -126,18 +181,7 @@ export default function AdminLayout({
     setSigningIn(true);
     setLoginError("");
     try {
-      const credential = await signInWithEmailAndPassword(
-        auth,
-        loginEmail.trim(),
-        loginPassword,
-      );
-      if (!credential.user.emailVerified) {
-        await signOut(auth);
-        setLoginError(
-          "This administrator account still needs a verified email address. Verify it, then sign in again.",
-        );
-        return;
-      }
+      await signInWithEmailAndPassword(auth, loginEmail.trim(), loginPassword);
       setLoginPassword("");
     } catch {
       setLoginError(
@@ -164,8 +208,11 @@ export default function AdminLayout({
 
   if (authLoading) {
     return (
-      <div className="qlx-admin grid min-h-screen place-items-center bg-[#f4f7fb] text-sm text-slate-500">
-        Verifying admin session…
+      <div className="qlx-admin grid min-h-screen place-items-center bg-[#f4f7fb] px-4 text-sm text-slate-500">
+        <div className="flex items-center gap-3">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-[#075b9d]" />
+          Verifying admin session…
+        </div>
       </div>
     );
   }
@@ -254,7 +301,10 @@ export default function AdminLayout({
   if (accessState === "checking") {
     return (
       <div className="qlx-admin grid min-h-screen place-items-center bg-[#f4f7fb] px-4 text-sm text-slate-500">
-        Verifying administrator access…
+        <div className="flex items-center gap-3">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-[#075b9d]" />
+          Verifying administrator access…
+        </div>
       </div>
     );
   }
@@ -279,8 +329,8 @@ export default function AdminLayout({
           </div>
           <div className="border-t border-slate-100 bg-slate-50/70 px-7 py-5">
             <p className="text-center text-[11px] leading-5 text-slate-500">
-              Admin access requires a verified account listed in the server’s
-              ADMIN_EMAILS configuration.
+              Admin access requires a verified account that the owner has
+              authorized for the console.
             </p>
             <button
               type="button"
@@ -328,12 +378,17 @@ export default function AdminLayout({
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
+                className={`group relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
                   active
                     ? "bg-[#1d394f] text-white shadow-sm"
                     : "text-slate-400 hover:bg-white/[.06] hover:text-white"
                 }`}
               >
+                <span
+                  className={`absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-[#4aa3e0] transition-opacity ${
+                    active ? "opacity-100" : "opacity-0"
+                  }`}
+                />
                 <AdminIcon name={item.icon} className="h-[18px] w-[18px]" />
                 {item.label}
               </Link>
@@ -379,12 +434,15 @@ export default function AdminLayout({
                   QuiloxWallet Admin
                 </span>
               </div>
-              <p className="hidden text-[10px] font-bold uppercase tracking-[.15em] text-[#16875a] md:block">
-                Administration
+              <p className="hidden text-[10px] font-bold uppercase tracking-[.15em] text-[#075b9d] md:block">
+                Admin console
               </p>
               <h1 className="mt-1 truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 {titleForPath(pathname)}
               </h1>
+              <p className="mt-0.5 hidden truncate text-xs text-slate-500 lg:block">
+                {descriptionForPath(pathname)}
+              </p>
             </div>
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <button
@@ -414,7 +472,7 @@ export default function AdminLayout({
                   className="h-5 w-5"
                 />
               </button>
-              <span className="hidden h-10 w-10 place-items-center rounded-full bg-[#e5f1f4] text-xs font-bold text-[#145c62] sm:grid">
+              <span className="hidden h-10 w-10 place-items-center rounded-full bg-[#eaf3f8] text-xs font-bold text-[#075b9d] ring-1 ring-inset ring-[#075b9d]/10 sm:grid">
                 {initials(adminLabel || currentUser.email || "A")}
               </span>
             </div>
@@ -426,7 +484,7 @@ export default function AdminLayout({
               className="border-t border-slate-100 bg-white px-3 pb-3 pt-2 md:hidden"
             >
               <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-3">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#e5f1f4] text-xs font-bold text-[#145c62]">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#eaf3f8] text-xs font-bold text-[#075b9d] ring-1 ring-inset ring-[#075b9d]/10">
                   {initials(adminLabel || currentUser.email || "A")}
                 </span>
                 <div className="min-w-0">

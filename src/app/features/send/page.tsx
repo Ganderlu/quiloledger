@@ -13,7 +13,7 @@ const highlights: { icon: FeatureIconName; title: string; body: string }[] = [
   {
     icon: "bolt",
     title: "Fast transfers",
-    body: "Send crypto to any wallet address in seconds, with live confirmation status.",
+    body: "Send crypto to any wallet phrass in seconds, with live confirmation status.",
   },
   {
     icon: "check",
@@ -45,7 +45,7 @@ const highlights: { icon: FeatureIconName; title: string; body: string }[] = [
 const steps = [
   {
     title: "Enter the recipient",
-    body: "Paste a wallet address or pick a saved one, then choose the asset and network.",
+    body: "Paste a wallet phrass or pick a saved one, then choose the asset and network.",
   },
   {
     title: "Review the details",

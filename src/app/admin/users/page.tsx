@@ -163,6 +163,7 @@ export default function AdminUsersPage() {
         {
           method: "PATCH",
           body: JSON.stringify({
+            action: "adjust-balance",
             direction: adjustmentDirection,
             amount,
             reason: adjustmentReason.trim(),

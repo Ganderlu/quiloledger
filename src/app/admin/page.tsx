@@ -111,7 +111,7 @@ export default function AdminOverviewPage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Platform snapshot</h2>
+            <h2 className="text-sm font-bold tracking-tight text-slate-900">Platform snapshot</h2>
             <p className="mt-1 text-xs text-slate-500">
               Live counts and the latest activity across QuiloxWallet.
             </p>

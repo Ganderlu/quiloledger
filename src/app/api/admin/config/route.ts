@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { authorizeAdmin } from "@/lib/admin-auth";
+import {
+  getAdminEmails,
+  getOwnerEmails,
+  isOwnerEmail,
+} from "@/lib/admin-access";
 import { DEPOSIT_WALLET_ADDRESS } from "@/app/api/deposit/requests/route";
 import { tradeChains } from "@/lib/trade-tokens";
 
@@ -14,10 +19,10 @@ export async function GET(request: Request) {
     );
   }
 
-  const adminEmails = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean);
+  const [adminEmails, ownerEmails] = await Promise.all([
+    getAdminEmails(),
+    Promise.resolve(getOwnerEmails()),
+  ]);
 
   const projectId =
     process.env.FIREBASE_PROJECT_ID ??
@@ -28,17 +33,18 @@ export async function GET(request: Request) {
     {
       currentAdmin: authorization.email,
       admins: adminEmails,
+      ownerEmails,
+      canManageAccess: isOwnerEmail(authorization.email),
       firebase: {
         projectId,
         serverConfigured: Boolean(
           projectId &&
-            process.env.FIREBASE_CLIENT_EMAIL &&
-            process.env.FIREBASE_PRIVATE_KEY,
+          process.env.FIREBASE_CLIENT_EMAIL &&
+          process.env.FIREBASE_PRIVATE_KEY,
         ),
       },
       moonpay: {
-        environment:
-          process.env.NEXT_PUBLIC_MOONPAY_ENVIRONMENT ?? "sandbox",
+        environment: process.env.NEXT_PUBLIC_MOONPAY_ENVIRONMENT ?? "sandbox",
         publishableKey: Boolean(process.env.NEXT_PUBLIC_MOONPAY_API_KEY),
         secretKey: Boolean(process.env.MOONPAY_SECRET_KEY),
         webhookKey: Boolean(process.env.MOONPAY_WEBHOOK_KEY),

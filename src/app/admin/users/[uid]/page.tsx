@@ -17,6 +17,7 @@ import {
 } from "../../_components/AdminUI";
 import {
   adminRequest,
+  copyText,
   formatAmount,
   formatDateTime,
   initials,
@@ -117,7 +118,81 @@ interface UserDetail {
     adminEmail: string;
     createdAt: number;
   }[];
+  auditLog: {
+    id: string;
+    action: string;
+    summary: string;
+    reason: string;
+    adminEmail: string;
+    createdAt: number;
+  }[];
 }
+
+function CopyButton({ value, label = "Copy" }: { value: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        const success = await copyText(value);
+        if (!success) return;
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1600);
+      }}
+      aria-label={label}
+      title={label}
+      className="inline-grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 active:scale-95"
+    >
+      <AdminIcon name={copied ? "check" : "copy"} className="h-3.5 w-3.5" />
+    </button>
+  );
+}
+
+const inputClass =
+  "h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-500/10";
+const areaClass =
+  "w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-500/10";
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  area = false,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  area?: boolean;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[11px] font-semibold text-slate-600">
+        {label}
+      </span>
+      {area ? (
+        <textarea
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          rows={3}
+          className={areaClass}
+        />
+      ) : (
+        <input
+          type="text"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          className={inputClass}
+        />
+      )}
+    </label>
+  );
+}
+
+type CardAction = "freeze" | "unfreeze" | "regenerate" | "delete";
 
 export default function AdminUserDetailPage() {
   const params = useParams<{ uid: string }>();
@@ -136,6 +211,36 @@ export default function AdminUserDetailPage() {
   const [balanceAmount, setBalanceAmount] = useState("");
   const [balanceReason, setBalanceReason] = useState("");
   const [balanceError, setBalanceError] = useState("");
+
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [profileForm, setProfileForm] = useState({
+    fullName: "",
+    country: "",
+    countryCode: "",
+    currency: "",
+  });
+  const [profileReason, setProfileReason] = useState("");
+  const [profileError, setProfileError] = useState("");
+  const [profileWorking, setProfileWorking] = useState(false);
+
+  const [editingWallet, setEditingWallet] = useState(false);
+  const [walletForm, setWalletForm] = useState({
+    address: "",
+    walletName: "",
+    chainName: "",
+    nativeSymbol: "",
+    nativeBalance: "",
+  });
+  const [walletReason, setWalletReason] = useState("");
+  const [walletError, setWalletError] = useState("");
+  const [walletWorking, setWalletWorking] = useState(false);
+
+  const [clearingWallet, setClearingWallet] = useState(false);
+  const [walletClearReason, setWalletClearReason] = useState("");
+  const [walletClearError, setWalletClearError] = useState("");
+
+  const [cardAction, setCardAction] = useState<CardAction | null>(null);
+  const [cardWorking, setCardWorking] = useState(false);
 
   const load = useCallback(async () => {
     if (!uid) return;
@@ -205,6 +310,7 @@ export default function AdminUserDetailPage() {
       }>(`/api/admin/users/${uid}`, {
         method: "PATCH",
         body: JSON.stringify({
+          action: "adjust-balance",
           direction: balanceDirection,
           amount,
           reason: balanceReason.trim(),
@@ -237,6 +343,108 @@ export default function AdminUserDetailPage() {
     }
   }
 
+  async function saveProfile() {
+    setProfileWorking(true);
+    setProfileError("");
+    try {
+      await adminRequest(`/api/admin/users/${uid}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          action: "update-profile",
+          ...profileForm,
+          reason: profileReason.trim(),
+        }),
+      });
+      await load();
+      setNotice("Member profile updated.");
+      setEditingProfile(false);
+    } catch (caught) {
+      setProfileError(
+        toErrorMessage(caught, "We couldn’t update this profile."),
+      );
+    } finally {
+      setProfileWorking(false);
+    }
+  }
+
+  async function saveWallet() {
+    setWalletWorking(true);
+    setWalletError("");
+    try {
+      await adminRequest(`/api/admin/users/${uid}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          action: "update-wallet",
+          ...walletForm,
+          reason: walletReason.trim(),
+        }),
+      });
+      await load();
+      setNotice("Wallet details updated.");
+      setEditingWallet(false);
+    } catch (caught) {
+      setWalletError(toErrorMessage(caught, "We couldn’t update this wallet."));
+    } finally {
+      setWalletWorking(false);
+    }
+  }
+
+  async function clearWalletRecord() {
+    setWalletWorking(true);
+    setWalletClearError("");
+    try {
+      await adminRequest(`/api/admin/users/${uid}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          action: "clear-wallet",
+          reason: walletClearReason.trim(),
+        }),
+      });
+      await load();
+      setNotice("Saved wallet record cleared.");
+      setClearingWallet(false);
+    } catch (caught) {
+      setWalletClearError(
+        toErrorMessage(caught, "We couldn’t clear this wallet."),
+      );
+    } finally {
+      setWalletWorking(false);
+    }
+  }
+
+  async function runCardAction() {
+    if (!cardAction) return;
+    setCardWorking(true);
+    try {
+      if (cardAction === "delete") {
+        await adminRequest(
+          `/api/admin/cards?uid=${encodeURIComponent(uid)}`,
+          { method: "DELETE" },
+        );
+        setNotice("Virtual card deleted.");
+      } else {
+        await adminRequest("/api/admin/cards", {
+          method: "PATCH",
+          body: JSON.stringify({ uid, action: cardAction }),
+        });
+        setNotice(
+          cardAction === "regenerate"
+            ? "A new card was issued for this member."
+            : cardAction === "freeze"
+              ? "This member’s card has been frozen."
+              : "This member’s card is active again.",
+        );
+      }
+      setCardAction(null);
+      await load();
+    } catch (caught) {
+      setError(toErrorMessage(caught, "We couldn’t update this card."));
+      setCardAction(null);
+    } finally {
+      setCardWorking(false);
+    }
+  }
+
   if (loading && !data) {
     return (
       <Panel>
@@ -264,6 +472,45 @@ export default function AdminUserDetailPage() {
 
   const { profile, account } = data;
   const disabled = account?.disabled === true;
+  const wallet = profile.connectedWallet;
+
+  const cardDialog = (() => {
+    switch (cardAction) {
+      case "freeze":
+        return {
+          tone: "blue" as const,
+          title: "Freeze this card?",
+          description:
+            "The member will not be able to spend until the card is unfrozen.",
+          confirmLabel: "Freeze card",
+        };
+      case "unfreeze":
+        return {
+          tone: "blue" as const,
+          title: "Unfreeze this card?",
+          description: "The card will be active for spending immediately.",
+          confirmLabel: "Unfreeze card",
+        };
+      case "regenerate":
+        return {
+          tone: "blue" as const,
+          title: "Issue a new card number?",
+          description:
+            "A new card number, expiry and CVV will be generated. The old card details stop working.",
+          confirmLabel: "Regenerate card",
+        };
+      case "delete":
+        return {
+          tone: "rose" as const,
+          title: "Delete this virtual card?",
+          description:
+            "This permanently removes the card. The member can request a new one afterwards.",
+          confirmLabel: "Delete card",
+        };
+      default:
+        return null;
+    }
+  })();
 
   return (
     <div className="space-y-6">
@@ -298,7 +545,7 @@ export default function AdminUserDetailPage() {
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-lg font-bold text-slate-900">
+                <h2 className="truncate text-lg font-bold tracking-tight text-slate-900">
                   {profile.fullName}
                 </h2>
                 <StatusPill
@@ -311,15 +558,44 @@ export default function AdminUserDetailPage() {
                   <StatusPill label="unverified" tone="amber" />
                 )}
               </div>
-              <p className="mt-1 truncate text-xs text-slate-500">
-                {profile.email || account?.email || "No email on file"}
-              </p>
-              <p className="mt-0.5 text-[10px] text-slate-400">
-                UID {profile.uid}
-              </p>
+              <div className="mt-1 flex items-center gap-2">
+                <p className="min-w-0 truncate text-xs text-slate-500">
+                  {profile.email || account?.email || "No email on file"}
+                </p>
+                {profile.email || account?.email ? (
+                  <CopyButton
+                    value={profile.email || account?.email || ""}
+                    label="Copy email"
+                  />
+                ) : null}
+              </div>
+              <div className="mt-0.5 flex items-center gap-2">
+                <p className="min-w-0 truncate text-[10px] text-slate-400">
+                  UID {profile.uid}
+                </p>
+                <CopyButton value={profile.uid} label="Copy UID" />
+              </div>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setProfileForm({
+                  fullName: profile.fullName || "",
+                  country: profile.country || "",
+                  countryCode: profile.countryCode || "",
+                  currency: profile.currency || "",
+                });
+                setProfileReason("");
+                setProfileError("");
+                setEditingProfile(true);
+              }}
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[.98]"
+            >
+              <AdminIcon name="edit" className="h-4 w-4" />
+              Edit profile
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -386,25 +662,60 @@ export default function AdminUserDetailPage() {
           <PanelHeader
             title="Account details"
             description="Profile and auth record"
+            action={
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileForm({
+                    fullName: profile.fullName || "",
+                    country: profile.country || "",
+                    countryCode: profile.countryCode || "",
+                    currency: profile.currency || "",
+                  });
+                  setProfileReason("");
+                  setProfileError("");
+                  setEditingProfile(true);
+                }}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#b8d7e8] px-2.5 text-[11px] font-semibold text-[#075b9d] transition hover:bg-[#f1f8fc]"
+              >
+                <AdminIcon name="edit" className="h-3.5 w-3.5" />
+                Edit
+              </button>
+            }
           />
           <dl className="divide-y divide-slate-100">
             {[
-              { label: "Country", value: profile.country || "—" },
-              { label: "Country code", value: profile.countryCode || "—" },
-              { label: "Preferred currency", value: profile.currency || "—" },
+              {
+                label: "Country",
+                value: profile.country || "—",
+                copy: Boolean(profile.country),
+              },
+              {
+                label: "Country code",
+                value: profile.countryCode || "—",
+                copy: Boolean(profile.countryCode),
+              },
+              {
+                label: "Preferred currency",
+                value: profile.currency || "—",
+                copy: Boolean(profile.currency),
+              },
               {
                 label: "Sign-in providers",
                 value: account?.providers.length
                   ? account.providers.join(", ")
                   : "—",
+                copy: Boolean(account?.providers.length),
               },
               {
                 label: "Account created",
                 value: formatDateTime(profile.createdAt),
+                copy: false,
               },
               {
                 label: "Last sign-in",
                 value: formatDateTime(account?.lastSignIn),
+                copy: false,
               },
             ].map((row) => (
               <div
@@ -414,8 +725,13 @@ export default function AdminUserDetailPage() {
                 <dt className="text-[11px] font-medium text-slate-500">
                   {row.label}
                 </dt>
-                <dd className="min-w-0 truncate text-right text-xs font-semibold text-slate-800">
-                  {row.value}
+                <dd className="flex min-w-0 items-center gap-2">
+                  <span className="min-w-0 truncate text-right text-xs font-semibold text-slate-800">
+                    {row.value}
+                  </span>
+                  {row.copy ? (
+                    <CopyButton value={row.value} label={`Copy ${row.label}`} />
+                  ) : null}
                 </dd>
               </div>
             ))}
@@ -485,7 +801,7 @@ export default function AdminUserDetailPage() {
             <EmptyState
               icon="wallet"
               title="No crypto purchases recorded"
-              description="Saved MoonPay purchase callbacks and verified updates will appear here."
+              description="Saved Moonpay purchase callbacks and verified updates will appear here."
             />
           )}
         </Panel>
@@ -535,20 +851,55 @@ export default function AdminUserDetailPage() {
 
         <Panel>
           <PanelHeader
+            title="Admin activity"
+            description="Profile and wallet changes made by administrators"
+          />
+          {data.auditLog.length ? (
+            <div className="divide-y divide-slate-100">
+              {data.auditLog.map((entry) => (
+                <div key={entry.id} className="px-5 py-3.5 sm:px-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-xs font-semibold text-slate-800">
+                      {entry.summary || "Admin update"}
+                    </p>
+                    <span className="shrink-0 text-[10px] text-slate-400">
+                      {timeAgo(entry.createdAt)}
+                    </span>
+                  </div>
+                  {entry.reason ? (
+                    <p className="mt-0.5 break-words text-[11px] text-slate-500">
+                      {entry.reason}
+                    </p>
+                  ) : null}
+                  <p className="mt-1 text-[10px] text-slate-400">
+                    {entry.adminEmail || "Admin"}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon="settings"
+              title="No admin edits yet"
+              description="Profile and wallet changes made by administrators are recorded here."
+            />
+          )}
+        </Panel>
+
+        <Panel>
+          <PanelHeader
             title="Connected wallet"
             description="Latest wallet details saved from this member’s session"
             action={
-              profile.connectedWallet ? (
+              wallet ? (
                 <StatusPill
-                  label={
-                    profile.connectedWallet.manual ? "watch-only" : "recorded"
-                  }
-                  tone={profile.connectedWallet.manual ? "slate" : "blue"}
+                  label={wallet.manual ? "watch-only" : "recorded"}
+                  tone={wallet.manual ? "slate" : "blue"}
                 />
               ) : undefined
             }
           />
-          {profile.connectedWallet ? (
+          {wallet ? (
             <div className="p-5 sm:p-6">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex items-center gap-3">
@@ -557,33 +908,67 @@ export default function AdminUserDetailPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-slate-900">
-                      {profile.connectedWallet.walletName}
+                      {wallet.walletName}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {profile.connectedWallet.chainName ||
-                        "Network unavailable"}
-                      {profile.connectedWallet.manual ? " · Read-only" : ""}
+                      {wallet.chainName || "Network unavailable"}
+                      {wallet.manual ? " · Read-only" : ""}
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 break-all rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-mono text-[11px] leading-5 text-slate-700">
-                  {profile.connectedWallet.address}
+                <div className="mt-4 flex items-start gap-2">
+                  <div className="min-w-0 flex-1 break-all rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-mono text-[11px] leading-5 text-slate-700">
+                    {wallet.address}
+                  </div>
+                  <CopyButton value={wallet.address} label="Copy wallet" />
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <div className="min-w-0">
                     <p className="text-[10px] text-slate-400">Native balance</p>
                     <p className="mt-1 truncate text-xs font-semibold text-slate-800">
-                      {profile.connectedWallet.nativeBalance}{" "}
-                      {profile.connectedWallet.nativeSymbol}
+                      {wallet.nativeBalance} {wallet.nativeSymbol}
                     </p>
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] text-slate-400">Last reported</p>
                     <p className="mt-1 truncate text-xs font-semibold text-slate-800">
-                      {timeAgo(profile.connectedWallet.lastSeenAt)}
+                      {timeAgo(wallet.lastSeenAt)}
                     </p>
                   </div>
                 </div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWalletForm({
+                      address: wallet.address ?? "",
+                      walletName: wallet.walletName ?? "",
+                      chainName: wallet.chainName ?? "",
+                      nativeSymbol: wallet.nativeSymbol ?? "",
+                      nativeBalance: wallet.nativeBalance ?? "",
+                    });
+                    setWalletReason("");
+                    setWalletError("");
+                    setEditingWallet(true);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#b8d7e8] px-3 text-[11px] font-semibold text-[#075b9d] transition hover:bg-[#f1f8fc] active:scale-[.98]"
+                >
+                  <AdminIcon name="edit" className="h-3.5 w-3.5" />
+                  Edit details
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWalletClearReason("");
+                    setWalletClearError("");
+                    setClearingWallet(true);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 px-3 text-[11px] font-semibold text-rose-600 transition hover:bg-rose-50 active:scale-[.98]"
+                >
+                  <AdminIcon name="trash" className="h-3.5 w-3.5" />
+                  Clear wallet
+                </button>
               </div>
               <p className="mt-3 text-[10px] leading-4 text-slate-400">
                 Wallet links are snapshots from the member’s last saved session,
@@ -591,11 +976,37 @@ export default function AdminUserDetailPage() {
               </p>
             </div>
           ) : (
-            <EmptyState
-              icon="wallet"
-              title="No connected wallet recorded"
-              description="A wallet will appear after the member connects it while signed in."
-            />
+            <div className="px-6 py-12 text-center">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-500">
+                <AdminIcon name="wallet" />
+              </span>
+              <h3 className="mt-4 text-sm font-bold text-slate-800">
+                No connected wallet recorded
+              </h3>
+              <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">
+                A wallet will appear after the member connects it while signed
+                in, or you can add one manually.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setWalletForm({
+                    address: "",
+                    walletName: "",
+                    chainName: "",
+                    nativeSymbol: "",
+                    nativeBalance: "",
+                  });
+                  setWalletReason("");
+                  setWalletError("");
+                  setEditingWallet(true);
+                }}
+                className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#b8d7e8] px-3 text-[11px] font-semibold text-[#075b9d] transition hover:bg-[#f1f8fc] active:scale-[.98]"
+              >
+                <AdminIcon name="plus" className="h-3.5 w-3.5" />
+                Add wallet record
+              </button>
+            </div>
           )}
         </Panel>
 
@@ -630,6 +1041,34 @@ export default function AdminUserDetailPage() {
                   <span>{profile.fullName}</span>
                   <span>{data.card.expiry}</span>
                 </div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCardAction(data.card?.frozen ? "unfreeze" : "freeze")
+                  }
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 active:scale-[.98]"
+                >
+                  <AdminIcon name="snowflake" className="h-3.5 w-3.5" />
+                  {data.card.frozen ? "Unfreeze" : "Freeze"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardAction("regenerate")}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 active:scale-[.98]"
+                >
+                  <AdminIcon name="rotate" className="h-3.5 w-3.5" />
+                  Regenerate
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardAction("delete")}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 px-3 text-[11px] font-semibold text-rose-600 transition hover:bg-rose-50 active:scale-[.98]"
+                >
+                  <AdminIcon name="trash" className="h-3.5 w-3.5" />
+                  Delete
+                </button>
               </div>
               <p className="mt-3 text-[10px] text-slate-400">
                 Issued {formatDateTime(data.card.createdAt)}
@@ -795,6 +1234,179 @@ export default function AdminUserDetailPage() {
         onCancel={() => setConfirming(false)}
         onConfirm={toggleDisabled}
       />
+
+      <ConfirmDialog
+        open={editingProfile}
+        title="Edit member profile"
+        description="Update this member’s profile details. Every change is written to the admin activity log with your email."
+        confirmLabel="Save changes"
+        busy={profileWorking}
+        onCancel={() => setEditingProfile(false)}
+        onConfirm={saveProfile}
+      >
+        <div className="space-y-3">
+          <Field
+            label="Full name"
+            value={profileForm.fullName}
+            onChange={(value) =>
+              setProfileForm((current) => ({ ...current, fullName: value }))
+            }
+            placeholder="Member’s full name"
+          />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field
+              label="Country"
+              value={profileForm.country}
+              onChange={(value) =>
+                setProfileForm((current) => ({ ...current, country: value }))
+              }
+              placeholder="Country"
+            />
+            <Field
+              label="Country code"
+              value={profileForm.countryCode}
+              onChange={(value) =>
+                setProfileForm((current) => ({ ...current, countryCode: value }))
+              }
+              placeholder="NG"
+            />
+          </div>
+          <Field
+            label="Preferred currency"
+            value={profileForm.currency}
+            onChange={(value) =>
+              setProfileForm((current) => ({ ...current, currency: value }))
+            }
+            placeholder="USD"
+          />
+          <Field
+            label="Reason (required)"
+            value={profileReason}
+            onChange={(value) => setProfileReason(value.slice(0, 300))}
+            placeholder="Record why this profile is being changed"
+            area
+          />
+          {profileError ? (
+            <p role="alert" className="text-[11px] leading-5 text-rose-600">
+              {profileError}
+            </p>
+          ) : null}
+        </div>
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={editingWallet}
+        title={wallet ? "Edit connected wallet" : "Add connected wallet"}
+        description="Set the wallet details saved against this member. Every change is written to the admin activity log with your email."
+        confirmLabel="Save wallet"
+        busy={walletWorking}
+        onCancel={() => setEditingWallet(false)}
+        onConfirm={saveWallet}
+      >
+        <div className="space-y-3">
+          <Field
+            label="Wallet address or note"
+            value={walletForm.address}
+            onChange={(value) =>
+              setWalletForm((current) => ({ ...current, address: value }))
+            }
+            placeholder="0x… or a short note"
+            area
+          />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field
+              label="Wallet name"
+              value={walletForm.walletName}
+              onChange={(value) =>
+                setWalletForm((current) => ({ ...current, walletName: value }))
+              }
+              placeholder="Trust Wallet"
+            />
+            <Field
+              label="Network name"
+              value={walletForm.chainName}
+              onChange={(value) =>
+                setWalletForm((current) => ({ ...current, chainName: value }))
+              }
+              placeholder="Ethereum Mainnet"
+            />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field
+              label="Native symbol"
+              value={walletForm.nativeSymbol}
+              onChange={(value) =>
+                setWalletForm((current) => ({
+                  ...current,
+                  nativeSymbol: value,
+                }))
+              }
+              placeholder="ETH"
+            />
+            <Field
+              label="Native balance"
+              value={walletForm.nativeBalance}
+              onChange={(value) =>
+                setWalletForm((current) => ({
+                  ...current,
+                  nativeBalance: value,
+                }))
+              }
+              placeholder="0.00"
+            />
+          </div>
+          <Field
+            label="Reason (required)"
+            value={walletReason}
+            onChange={(value) => setWalletReason(value.slice(0, 300))}
+            placeholder="Record why this wallet is being changed"
+            area
+          />
+          {walletError ? (
+            <p role="alert" className="text-[11px] leading-5 text-rose-600">
+              {walletError}
+            </p>
+          ) : null}
+        </div>
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={clearingWallet}
+        tone="rose"
+        title="Clear this wallet record?"
+        description="The saved wallet details for this member will be removed. This is recorded in the admin activity log."
+        confirmLabel="Clear wallet"
+        busy={walletWorking}
+        onCancel={() => setClearingWallet(false)}
+        onConfirm={clearWalletRecord}
+      >
+        <div className="space-y-3">
+          <Field
+            label="Reason (required)"
+            value={walletClearReason}
+            onChange={(value) => setWalletClearReason(value.slice(0, 300))}
+            placeholder="Record why this wallet is being cleared"
+            area
+          />
+          {walletClearError ? (
+            <p role="alert" className="text-[11px] leading-5 text-rose-600">
+              {walletClearError}
+            </p>
+          ) : null}
+        </div>
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={Boolean(cardAction)}
+        tone={cardDialog?.tone ?? "blue"}
+        title={cardDialog?.title ?? ""}
+        description={cardDialog?.description}
+        confirmLabel={cardDialog?.confirmLabel ?? "Confirm"}
+        busy={cardWorking}
+        onCancel={() => setCardAction(null)}
+        onConfirm={runCardAction}
+      />
+
       <ConfirmDialog
         open={adjusting}
         title="Adjust member total value"
@@ -847,7 +1459,7 @@ export default function AdminUserDetailPage() {
               value={balanceAmount}
               onChange={(event) => setBalanceAmount(event.target.value)}
               placeholder="0.00"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              className={inputClass}
             />
           </label>
           <label className="block">
@@ -861,7 +1473,7 @@ export default function AdminUserDetailPage() {
               }
               rows={3}
               placeholder="Record why this adjustment is being made"
-              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              className={areaClass}
             />
           </label>
           {balanceError ? (

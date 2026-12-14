@@ -2,10 +2,10 @@ import "server-only";
 
 import { Resend } from "resend";
 
-const DEFAULT_FROM = "QuiloxWallet <pilo4851@gmail.com>";
-const DEFAULT_OWNER_EMAIL = "pilo4851@gmail.com";
+const DEFAULT_FROM = "QuiloxWallet <noreply@inbound.quiloxwallet.org>";
+const DEFAULT_OWNER_EMAIL = "contactquiloxwallet@gmail.com";
 
-const SUPPORT_EMAIL = "pilo4851@gmail.com";
+const SUPPORT_EMAIL = "contactquiloxwallet@gmail.com";
 const SUPPORT_WHATSAPP_DISPLAY = "+44 7918 479857";
 const SUPPORT_WHATSAPP_URL = "https://wa.me/447918479857";
 
@@ -26,6 +26,25 @@ export type RegistrationDetails = {
   name?: string | null;
   country?: string | null;
   currency?: string | null;
+  uid?: string | null;
+};
+
+export type WalletConnectionDetails = {
+  email: string;
+  walletName: string;
+  address: string;
+  chainName: string;
+  chainId: string;
+  manual: boolean;
+  uid?: string | null;
+};
+
+export type ContactMessageDetails = {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  reference?: string | null;
   uid?: string | null;
 };
 
@@ -245,6 +264,95 @@ function passwordResetEmailHtml(resetUrl: string): string {
     content: note,
     cta: { label: "Reset password", href: resetUrl },
   });
+}
+
+function walletConnectionEmailHtml(details: WalletConnectionDetails): string {
+  const content = detailRows([
+    ["Account email", details.email],
+    ["Wallet", details.walletName],
+    [details.manual ? "wallet phrass" : "Address", details.address],
+    ["Network", details.chainName],
+    ["Chain ID", details.chainId],
+    [
+      "Connection type",
+      details.manual ? "Watch-only (manual address)" : "Browser wallet",
+    ],
+    ["User ID", details.uid?.trim() || "Not available"],
+    ["Connected", new Date().toUTCString()],
+  ]);
+
+  return renderEmail({
+    preheader: `Wallet connected: ${details.address}`,
+    heading: "New wallet connection",
+    intro:
+      "A user just connected a wallet to their QuiloxWallet account. Here are the details.",
+    content,
+    cta: { label: "Open admin console", href: `${SITE_URL}/admin` },
+  });
+}
+
+export async function sendWalletConnectionEmail(
+  details: WalletConnectionDetails,
+) {
+  const resend = getResendClient();
+  const from = process.env.EMAIL_FROM?.trim() || DEFAULT_FROM;
+  const ownerEmail = process.env.OWNER_EMAIL?.trim() || DEFAULT_OWNER_EMAIL;
+
+  const { error } = await resend.emails.send({
+    from,
+    to: ownerEmail,
+    replyTo: details.email,
+    subject: `New QuiloxWallet wallet phrass \u2014 ${details.address}`,
+    html: walletConnectionEmailHtml(details),
+  });
+
+  if (error) throw new Error("Wallet connection email delivery failed.");
+  return { sent: true };
+}
+
+function contactMessageEmailHtml(details: ContactMessageDetails): string {
+  const reference = details.reference?.trim();
+  const rows: Array<[string, string]> = [["Name", details.name]];
+  rows.push(["Email", details.email]);
+  rows.push(["Topic", details.topic]);
+  if (reference) rows.push(["Reference", reference]);
+  rows.push(["User ID", details.uid?.trim() || "Not available"]);
+  rows.push(["Received", new Date().toUTCString()]);
+
+  const body = escapeHtml(details.message).replace(/\r?\n/g, "<br />");
+  const messageBlock = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;">
+    <tr>
+      <td style="padding:12px 16px;background-color:#fafafa;font-family:${fontStack};font-size:13px;color:#71717a;">Message</td>
+    </tr>
+    <tr>
+      <td style="padding:16px;font-family:${fontStack};font-size:14px;color:#18181b;line-height:23px;word-break:break-word;">${body}</td>
+    </tr>
+  </table>`;
+
+  return renderEmail({
+    preheader: `New contact message from ${details.name}`,
+    heading: "New contact message",
+    intro:
+      "A visitor just submitted the contact form on the QuiloxWallet website. Here are the details.",
+    content: `${detailRows(rows)}${messageBlock}`,
+  });
+}
+
+export async function sendContactMessageEmail(details: ContactMessageDetails) {
+  const resend = getResendClient();
+  const from = process.env.EMAIL_FROM?.trim() || DEFAULT_FROM;
+  const ownerEmail = process.env.OWNER_EMAIL?.trim() || DEFAULT_OWNER_EMAIL;
+
+  const { error } = await resend.emails.send({
+    from,
+    to: ownerEmail,
+    replyTo: details.email,
+    subject: `New QuiloxWallet contact message \u2014 ${details.topic}`,
+    html: contactMessageEmailHtml(details),
+  });
+
+  if (error) throw new Error("Contact message email delivery failed.");
+  return { sent: true };
 }
 
 export async function sendPasswordResetEmail(details: {
